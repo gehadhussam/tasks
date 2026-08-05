@@ -1,0 +1,53 @@
+intellaMX — Media Translation & Subtitling
+Documentation
+Dialect-aware translation, subtitling, and dubbing for broadcasters and content platforms
+Overview
+intellaMX translates and subtitles video/audio content while preserving regional dialectal nuance, built on the same
+speech models as intellaVX. It supports Arabic-dialect-to-English, English-to-Arabic-dialect, and dialect-to-MSA
+translation, primarily used by broadcasters, streaming platforms, and corporate media teams.
+Supported Inputs & Outputs
+Input formats
+Output formats
+MP4, MOV, MP3, WAV
+SRT, VTT (subtitles); MP4/MP3 with dubbed audio track
+API Usage
+Method
+Endpoint
+Description
+POST
+/v1/mx/jobs
+Submit a media file/URL for translation
+GET
+/v1/mx/jobs/{id}
+Check job status and retrieve output
+curl -X POST https://api.intella.me/v1/mx/jobs \
+ -H "Authorization: Bearer sk_live_..." \
+ -d '{
+ "media_url": "https://cdn.example.com/episode12.mp4",
+ "source_language": "ar-EG",
+ "target_language": "en-US",
+ "output": "subtitles",
+ "format": "srt"
+ }'
+Limits & Processing Time
+•
+Maximum file size: 2 GB per job.
+•
+Subtitling jobs process at roughly real-time (1x source runtime).
+•
+Dubbing jobs (full voice replacement) take roughly 3x source runtime due to additional TTS and audio-mixing
+passes.
+•
+Batch jobs (season/series uploads) are available on Scale/Enterprise via the bulk endpoint (contact your CSM
+for access).
+Pricing Basis
+
+intellaMX is billed per minute of source media processed, separate from the pooled minutes used by Ziila/intellaVX.
+See INT-DOC-006 (Pricing and Subscription Plans) (Pricing & Subscription Plans) for current per-minute rates by plan.
+Known Limitations
+•
+Overlapping speech (multiple speakers talking simultaneously) reduces subtitle timing accuracy; manual timing
+review is recommended for broadcast-grade output.
+•
+Dubbing currently supports a single target voice profile per job; multi-character dubbing with distinct voices is
+on the roadmap but not yet available.

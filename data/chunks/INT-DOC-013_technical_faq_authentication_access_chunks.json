@@ -1,0 +1,100 @@
+[
+  {
+    "text": "# Technical Troubleshooting FAQ: Authentication & Access Issues\nCommon login, session, role, and API-key problems reported by dashboard and API users",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 111
+  },
+  {
+    "text": "## How to Use This Document\nEach entry below describes a symptom a user might report, its likely cause, and the resolution steps to walk them through. These are common, self-serve-resolvable technical issues — most do not require identity verification (see INT-DOC-009) unless the resolution involves a role or billing change, which is called out explicitly where relevant.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 112
+  },
+  {
+    "text": "### 1. \"Invalid credentials\" error despite entering the correct password\nSymptom: User is confident their email/password are correct but the dashboard rejects login.\nCause: Most commonly a stale cached session cookie, or the user is attempting to log into the wrong regional login URL (e.g. using an old bookmarked link).\nResolution: Clear browser cookies for dashboard.intella.me, or try an incognito/private window. Confirm the user is on https://dashboard.intella.me/login and not a cached/bookmarked older URL. If it still fails, trigger a password reset rather than continuing to retry — repeated failed attempts risk account lockout (see #2).",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 113
+  },
+  {
+    "text": "### 2. Account locked out after multiple failed login attempts\nSymptom: \"Your account has been temporarily locked\" message after 5 failed attempts.\nCause: Automatic lockout security control triggers after 5 consecutive failed password attempts within 15 minutes.\nResolution: Lockout auto-clears after 30 minutes, or the user can use the \"Forgot Password\" flow to reset immediately and clear the lock. This is not an identity-verification-gated action since it doesn't disclose account data or change billing/ownership.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 114
+  },
+  {
+    "text": "### 3. SSO/SAML login stuck in a redirect loop\nSymptom: Enterprise customer using SSO gets bounced between their identity provider and intella's login page repeatedly without completing login.\nCause: Almost always a clock-skew or misconfigured Assertion Consumer Service (ACS) URL on the customer's IdP side, or an expired SAML certificate.\nResolution: Ask the customer's IT admin to verify the ACS URL matches exactly what's shown in Dashboard → Settings → SSO Configuration, and check certificate expiry. If the certificate expired, a new one must be uploaded by an Admin. This is a Scale/Enterprise-only feature.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 115
+  },
+  {
+    "text": "### 4. Password reset email never arrives\nSymptom: User requests a password reset but no email shows up, even after several minutes.\nCause: Most often spam/junk filtering, or the user is checking an email address that isn't actually registered on the workspace.\nResolution: Ask the user to check spam/junk and to confirm the exact email address they're expecting the reset at. Reset emails are sent from no-reply@intella.me — ask them to allowlist this sender. If the address genuinely isn't registered, support can confirm only whether an account exists for that email pattern without disclosing further detail, per INT-DOC-009's data-sharing restriction.\n\nintella Technical Doc · INT-DOC-013\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 116
+  },
+  {
+    "text": "### 5. Two-factor authentication (2FA) code rejected as invalid\nSymptom: User enters the 6-digit code from their authenticator app but it's rejected every time.\nCause: Device clock drift on the user's phone is the most common cause — TOTP codes are time-based and a drift of more than ~30 seconds causes mismatches.\nResolution: Ask the user to check that their phone's date/time is set to automatic (not manual). If it still fails, an Admin can reset 2FA enrollment for that user from Dashboard → Team → [user] → Reset 2FA, after which the user re-enrolls.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 117
+  },
+  {
+    "text": "### 6. Session expires too quickly / repeated \"session timed out\" errors\nSymptom: User is logged out every few minutes even during active use.\nCause: Default session length is 8 hours of inactivity, so rapid timeouts usually indicate a browser extension clearing cookies, or the workspace has a custom shorter session policy set (Enterprise-only setting).\nResolution: Ask the user to check for aggressive privacy/cookie-clearing browser extensions. For Enterprise workspaces, confirm with an Admin whether a custom session-length policy is intentionally configured under Settings → Security.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 118
+  },
+  {
+    "text": "### 7. API returns VX-4010: Invalid or missing API key despite the key looking correct\nSymptom: Developer gets a 401 error on /v1/transcribe even though they copied the key from the dashboard.\nCause: Overwhelmingly common cause: the key was copied with a trailing space/newline, or a sandbox (sktest) key is being used against an endpoint/flow expecting production billing (which still authenticates, but the developer may be confusing this with a different error).\nResolution: Ask the developer to regenerate the key and copy it directly into an environment variable (not via a text editor that may add whitespace). Confirm they're using the correct key prefix (sktest vs sklive) for their intended environment. See INT-DOC-002 for full authentication details.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 119
+  },
+  {
+    "text": "### 8. Sandbox key accidentally used in production, calls appear to silently fail\nSymptom: Developer's production integration stops receiving expected billed usage / results look inconsistent.\nCause: Sandbox (sktest) keys are rate-limited more strictly and do not count toward production quota — under load they may throttle far sooner than a sklive key would, which reads as \"silent failure\" rather than an explicit rejection.\nResolution: Confirm which key prefix is in use in the production environment variable. Swap to the correct sklive key. See INT-DOC-002, \"What's the difference between sandbox and production keys.\"\n\nintella Technical Doc · INT-DOC-013\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 120
+  },
+  {
+    "text": "### 9. New team member invited but the invite link doesn't work\nSymptom: Admin invites a colleague; colleague clicks the emailed link and gets \"This invitation is no longer valid.\"\nCause: Invite links expire after 7 days, or the link was already used once (each invite link is single-use).\nResolution: An Admin can resend the invite from Dashboard → Team → Pending Invites → Resend. If the original invite is more than 7 days old, resending generates a fresh link automatically.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 121
+  },
+  {
+    "text": "### 10. Admin can't see the Billing tab despite having the correct role\nSymptom: User confirmed as Admin reports the Billing section is missing from their sidebar.\nCause: Per INT-DOC-009, Admin can manage plan/cancellation but Billing Manager is the role with full invoice/payment-method visibility — Admin has a narrower billing view by design (plan changes only, not payment method details). This is often mistaken for a bug.\nResolution: Clarify the role distinction per INT-DOC-009. If the user genuinely needs full billing visibility, an existing Owner/Admin can grant them the Billing Manager role in addition to their current role.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 122
+  },
+  {
+    "text": "### 11. \"Access Denied\" appears on dashboard sections after a plan downgrade\nSymptom: User previously had access to a feature (e.g. custom vocabulary upload, CCaaS integrations) and now sees \"Access Denied.\"\nCause: Expected behavior — some features are plan-gated (e.g. CCaaS integrations are Scale/Enterprise only per INT-DOC-004). A downgrade removes access to tier-gated features immediately.\nResolution: Confirm the current plan tier against the feature's minimum tier requirement in the relevant technical doc (e.g. INT-DOC-004 for CCaaS, INT-DOC-006 for general plan features). Not a bug — explain the tier requirement and, if desired, route to Billing for an upgrade conversation.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 123
+  },
+  {
+    "text": "### 12. Multiple browser tabs logged into different accounts cause session conflicts\nSymptom: User has two intella accounts (e.g. personal trial + company workspace) open in separate tabs, and actions in one tab appear to affect the other, or logging out of one logs out both.\nCause: Session cookies are shared at the domain level by default in most browsers, so multiple tabs on dashboard.intella.me can cross-contaminate sessions unless using separate browser profiles.\nResolution: Recommend using separate browser profiles or one account in a regular window and the other in an incognito/private window. This is a browser behavior, not an intella-side bug.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 124
+  }
+]

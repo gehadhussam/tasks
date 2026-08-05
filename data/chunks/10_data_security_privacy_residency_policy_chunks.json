@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Data at rest: AES-256.\n•\nData in transit: TLS 1.2 or higher on all API and dashboard traffic.\n•\nAPI keys are stored hashed; the full key is only ever shown once at creation time.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 31
+  },
+  {
+    "text": "Retention & Deletion\nCall recordings and transcripts follow the retention settings described in INT-DOC-004 (default 180 days,\nconfigurable up to 3 years on Enterprise). A customer Owner/Admin may request early deletion of specific\nrecordings or an entire workspace's data; verified deletion requests are honored within 30 days, with confirmation\nsent to the requesting Owner/Admin once complete.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 32
+  },
+  {
+    "text": "Regional Compliance\nintella aligns with the UAE Personal Data Protection Law (PDPL) and the Saudi PDPL for GCC-based customers,\nand can support GDPR-aligned processing terms for EU-linked customers. A Data Processing Agreement (DPA) is\navailable on request from support@intella.me or your CSM.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 33
+  },
+  {
+    "text": "Security Incident Response\nIn the event of a confirmed security incident affecting customer data, intella notifies affected Owners/Admins within\n72 hours of confirmation, with details on scope, impact, and remediation steps. Support agents should never\nspeculate about a possible breach to a customer; route any suspected security incident report immediately to the\nSecurity team via the internal #sec-incidents escalation channel rather than attempting to resolve it as a normal\nticket.\n\nPolicy Doc · INT-DOC-010",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 34
+  },
+  {
+    "text": "Access Control & Internal Handling of Customer Data\n•\nSupport and Success staff can view call transcripts and account metadata needed to resolve a ticket, but\nrecordings/transcripts are never exported outside intella's systems (e.g. downloaded to a personal device or\npasted into a non-approved tool).\n•\nAny AI system (including support copilots) that processes customer transcripts to help resolve a ticket must not\nretain that data beyond the ticket's resolution or use it to train models without the customer's separate written\nconsent.\n•\nEnterprise on-premise deployments do not transmit call audio or transcripts to intella's cloud at all — only\nanonymized model-quality metrics are shared back, and only if the customer opts in.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 35
+  },
+  {
+    "text": "Handling PII Disclosure Requests\nRequests to export or delete personal data (a caller's own recordings, or a data subject access request under\nregional PDPL/GDPR-aligned processes) must go through the same identity verification required for any sensitive\naccount action (see INT-DOC-009), plus confirmation that the requester is either the workspace Owner/Admin or,\nfor an individual data subject request, a person whose voice appears in the relevant recording. Do not process a\nPII export or deletion request from an unverified party.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 36
+  }
+]

@@ -1,0 +1,12 @@
+uvicorn[standard]
+transformers
+torch
+arabic-reshaper
+python-bidi
+pydantic
+pymupdf
+json
+numpy
+sentence_transformers
+groq
+pdfplumber

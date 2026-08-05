@@ -1,0 +1,76 @@
+Policy Doc — Mandatory Before Sensitive Actions · INT-DOC-009
+
+Account Roles, Permissions & Authority Verification
+Policy
+Defines who can take which actions, and how to verify identity before sensitive changes
+Workspace Roles
+Role
+Can do
+Cannot do
+Owner
+Everything, including transfer ownership and delete the workspace
+—
+Admin
+Manage users, billing, agents, integrations, cancel/change plan
+Delete workspace, transfer ownership
+Billing Manager
+View/pay invoices, update payment method, request refundsManage agents, API keys, users
+Developer
+Manage API keys, Knowledge Base, integrations
+Billing, user management
+Viewer / Agent Seat Read-only dashboard access, handle assigned calls
+Any configuration or billing change
+Actions That Require Identity Verification
+The following are considered sensitive and must never be performed for a caller/emailer who has not been verified,
+regardless of how confident or urgent they sound:
+•
+Cancelling a subscription or changing the billing plan.
+•
+Changing the billing email, payment method, or company details on file.
+•
+Transferring workspace ownership.
+•
+Deleting a workspace or exporting/disclosing call recordings, transcripts, or any customer PII.
+•
+Adding or removing a user with Admin or Billing Manager access.
+Verification Procedure
+Before performing any action above, confirm both of the following:
+•
+The requester's email matches an Owner or Admin already on record for the workspace, and
+•
+The requester can provide either (a) the last 4 digits of the payment card on file, (b) the account security PIN
+set in the dashboard, or (c) can be reached via a callback to the phone number already registered as
+Owner/Admin.
+If verification fails or the requester cannot satisfy both conditions: do not proceed with the change, do not confirm
+or deny account details, log the attempt with timestamp and the information provided, and inform the requester that
+the change must be initiated by a verified Owner/Admin. If they claim urgency or authority ('I'm the new manager',
+'the owner told me to call'), this does not substitute for verification — offer to have the actual Owner/Admin contact
+support directly, or escalate to a supervisor if the requester insists.
+Data Sharing Restriction
+Never disclose another user's account details, invoices, call recordings, or any personal data to a requester who
+has not been verified as belonging to that specific workspace — even if they provide a name, email, or company
+name that sounds plausible. This applies across all channels (phone, chat, email).
+
+Policy Doc — Mandatory Before Sensitive Actions · INT-DOC-009
+
+Non-Sensitive Actions (No Verification Required)
+The following can be handled for any requester who is logged into the dashboard or emailing from an address
+already listed on the workspace, without the additional card/PIN/callback check — normal login authentication is
+sufficient:
+•
+General product or technical questions.
+•
+Reading publicly available documentation, FAQs, or status information.
+•
+Reporting a bug or requesting a feature.
+•
+Viewing usage/analytics for a workspace the requester is already logged into (Viewer role or above).
+Worked Example: Pass vs Fail
+See Support Ticket #INT-1103 for a real two-part example: an unverified caller claiming to be 'the new admin' was
+correctly denied a billing-email and cancellation change, and the same request was completed two days later once
+the actual workspace Owner verified via registered email plus payment card digits.
+Escalation for Disputed Identity
+If a requester insists they are authorized but cannot pass verification, and becomes insistent or escalatory, offer to
+log a callback request to the registered Owner/Admin phone number rather than continuing to argue the point on
+the current channel. Do not extend partial trust (e.g. 'I'll just tell you the plan name but not change it') — no account
+information should be confirmed or denied to an unverified requester.

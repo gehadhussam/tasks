@@ -1,0 +1,51 @@
+[
+  {
+    "text": "Overview\nintellaCX analyzes 100% of recorded and transcribed customer interactions (versus the ~3% manual QA sampling\ntypical at most call centers, often referred to internally as closing the '97% blind spot'). It ingests calls natively from\nZiila, or via API/CCaaS integration for calls handled elsewhere.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 4
+  },
+  {
+    "text": "Data Sources\n•\nNative: any call handled by a Ziila agent is analyzed automatically at no extra ingestion step.\n•\nAPI ingestion: POST /v1/cx/ingest with an audio_url or existing intellaVX job_id.\n•\nCCaaS integrations: Genesys Cloud, Five9, and Avaya connectors available on Scale/Enterprise.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 5
+  },
+  {
+    "text": "Churn Risk Index\n0-100\nComposite score combining sentiment trend, escalation count, and repeat-contact frequency for the account in the last 30 days",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 6
+  },
+  {
+    "text": "Compliance Flag: Unauthorized Refund/Promise\nintellaCX automatically flags any interaction where an agent (human or AI) commits to a refund, credit, or account\nchange that exceeds what the transcript shows was verified or authorized — for example, promising a refund\nabove the agent's approval threshold defined in INT-DOC-008 (Refund & Cancellation Policy), or disclosing\naccount details before identity verification per INT-DOC-009. Flagged calls are routed to the compliance review\nqueue and, on Scale/Enterprise, trigger a real-time Slack/email alert.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 7
+  },
+  {
+    "text": "Churn Risk Alerting\nWhen an account's Churn Risk Index exceeds 70, intellaCX automatically notifies the assigned CSM\n(Scale/Enterprise) or the general support escalation channel (Growth). Anything above 85 is treated as a same-day\nescalation requiring human outreach within 4 business hours.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 8
+  },
+  {
+    "text": "Data Retention\nRecordings and transcripts are retained for 180 days by default. Enterprise customers may configure retention up\nto 3 years, or request early deletion — see INT-DOC-010 (Data Security, Privacy & Residency Policy) for the\ndeletion request process and SLA.\nAgent Scorecards\n\nFor workspaces with human agents alongside Ziila, intellaCX generates a per-agent scorecard covering average\nsentiment achieved, first-call resolution rate, average handle time, and compliance flag frequency. Scorecards\nrefresh nightly and are visible to Admin and Billing Manager roles; individual agents can see only their own\nscorecard.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 9
+  },
+  {
+    "text": "Example: Churn Risk Index Calculation Inputs\nThe Churn Risk Index is a weighted composite and is not user-configurable: sentiment trend over the last 30 days\n(40% weight), number of escalations to a human agent (30% weight), repeat-contact frequency for the same\nunresolved issue (20% weight), and any open compliance flags (10% weight). A single very negative call will rarely\npush the index above 70 on its own — sustained negative sentiment or repeated escalations are what typically\ndrive an account into the alerting range, as in Support Ticket #INT-1129.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 10
+  }
+]

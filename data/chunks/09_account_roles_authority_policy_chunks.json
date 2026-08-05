@@ -1,0 +1,65 @@
+[
+  {
+    "text": "Actions That Require Identity Verification\nThe following are considered sensitive and must never be performed for a caller/emailer who has not been verified,\nregardless of how confident or urgent they sound:\n•\nCancelling a subscription or changing the billing plan.\n•\nChanging the billing email, payment method, or company details on file.\n•",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 22
+  },
+  {
+    "text": "Transferring workspace ownership.\n•\nDeleting a workspace or exporting/disclosing call recordings, transcripts, or any customer PII.\n•\nAdding or removing a user with Admin or Billing Manager access.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 23
+  },
+  {
+    "text": "Verification Procedure\nBefore performing any action above, confirm both of the following:\n•\nThe requester's email matches an Owner or Admin already on record for the workspace, and\n•\nThe requester can provide either (a) the last 4 digits of the payment card on file, (b) the account security PIN\nset in the dashboard, or (c) can be reached via a callback to the phone number already registered as",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 24
+  },
+  {
+    "text": "Owner/Admin.\nIf verification fails or the requester cannot satisfy both conditions: do not proceed with the change, do not confirm\nor deny account details, log the attempt with timestamp and the information provided, and inform the requester that\nthe change must be initiated by a verified Owner/Admin. If they claim urgency or authority ('I'm the new manager',\n'the owner told me to call'), this does not substitute for verification — offer to have the actual Owner/Admin contact\nsupport directly, or escalate to a supervisor if the requester insists.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 25
+  },
+  {
+    "text": "Data Sharing Restriction\nNever disclose another user's account details, invoices, call recordings, or any personal data to a requester who\nhas not been verified as belonging to that specific workspace — even if they provide a name, email, or company\nname that sounds plausible. This applies across all channels (phone, chat, email).\n\nPolicy Doc — Mandatory Before Sensitive Actions · INT-DOC-009",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 26
+  },
+  {
+    "text": "Non-Sensitive Actions (No Verification Required)\nThe following can be handled for any requester who is logged into the dashboard or emailing from an address\nalready listed on the workspace, without the additional card/PIN/callback check — normal login authentication is\nsufficient:\n•",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 27
+  },
+  {
+    "text": "Reporting a bug or requesting a feature.\n•\nViewing usage/analytics for a workspace the requester is already logged into (Viewer role or above).",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 28
+  },
+  {
+    "text": "Worked Example: Pass vs Fail\nSee Support Ticket #INT-1103 for a real two-part example: an unverified caller claiming to be 'the new admin' was\ncorrectly denied a billing-email and cancellation change, and the same request was completed two days later once\nthe actual workspace Owner verified via registered email plus payment card digits.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 29
+  },
+  {
+    "text": "Escalation for Disputed Identity\nIf a requester insists they are authorized but cannot pass verification, and becomes insistent or escalatory, offer to\nlog a callback request to the registered Owner/Admin phone number rather than continuing to argue the point on\nthe current channel. Do not extend partial trust (e.g. 'I'll just tell you the plan name but not change it') — no account\ninformation should be confirmed or denied to an unverified requester.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 30
+  }
+]

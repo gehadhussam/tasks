@@ -1,0 +1,170 @@
+[
+  {
+    "text": "What is intella?\nintella is an enterprise Arabic AI company offering four products: Ziila (voice agent), intellaVX (speech-to-text API),\nintellaCX (conversation analytics), and intellaMX (media translation/subtitling). See INT-DOC-001 for the full\nproduct overview.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 37
+  },
+  {
+    "text": "Which dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and\nModern Standard Arabic (ar-MSA), plus English with code-switching support. Full list via GET /v1/languages\n(INT-DOC-002).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 38
+  },
+  {
+    "text": "How do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do\nnot count against production quota, so developers can integrate and test before going live.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 39
+  },
+  {
+    "text": "Technical\nWhy is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'\nparameter enabled, and (2) a dialect not well represented in the audio's declared language code — try auto-detect\nor the closest regional code. See INT-DOC-002 Known Limitations.\nMy streaming connection keeps dropping every ~30 minutes. Why?\nThis is expected behavior, not a bug: intellaVX streaming sessions have a hard 30-minute session limit\n(INT-DOC-002). Implement auto-reconnect logic that resumes the session; see Ticket #INT-1042 for a worked\nexample.\nWhat's the difference between sandbox and production keys?\nsk_test_ keys run against the same models but do not count toward billed usage or production rate limits; they are\nrate-limited more strictly and are not intended for live traffic. sk_live_ keys are billed and count against your plan's\npooled minutes.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 40
+  },
+  {
+    "text": "How do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can\nrequest dedicated capacity independent of shared rate limits.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 41
+  },
+  {
+    "text": "Billing\nWhen am I charged?\n\nFAQ · INT-DOC-011\n\nSubscription charges post on the 1st of each month; usage overage from the prior cycle is billed in arrears on the\nsame invoice. See INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 42
+  },
+  {
+    "text": "Do unused minutes roll over?\nNo, not on Starter, Growth, or Scale — pooled minutes reset each billing cycle. Enterprise contracts may negotiate\nrollover terms in their MSA. See INT-DOC-006 (Pricing and Subscription Plans).\nHow do I update my payment method or get a copy of an invoice?\nDashboard → Billing → Payment Methods (Owner, Admin, or Billing Manager role required). Invoice PDFs are\navailable under Billing → Invoice History, or can be requested from support.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 43
+  },
+  {
+    "text": "What happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 44
+  },
+  {
+    "text": "Can I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 45
+  },
+  {
+    "text": "How do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,\nDeveloper, or Viewer/Agent Seat — see INT-DOC-009 for what each role can do.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 46
+  },
+  {
+    "text": "How do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.\nHow do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,\neven by email from an address that looks correct.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 47
+  },
+  {
+    "text": "What is intella?\nintella is an enterprise Arabic AI company offering four products: Ziila (voice agent), intellaVX (speech-to-text API),\nintellaCX (conversation analytics), and intellaMX (media translation/subtitling). See INT-DOC-001 for the full\nproduct overview.\nWhich dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 48
+  },
+  {
+    "text": "Which dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and\nModern Standard Arabic (ar-MSA), plus English with code-switching support. Full list via GET /v1/languages\n(INT-DOC-002).\nHow do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 49
+  },
+  {
+    "text": "How do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do\nnot count against production quota, so developers can integrate and test before going live.\nTechnical\nWhy is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 50
+  },
+  {
+    "text": "Why is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'\nparameter enabled, and (2) a dialect not well represented in the audio's declared language code — try auto-detect\nor the closest regional code. See INT-DOC-002 Known Limitations.\nMy streaming connection keeps dropping every ~30 minutes. Why?\nThis is expected behavior, not a bug: intellaVX streaming sessions have a hard 30-minute session limit",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 51
+  },
+  {
+    "text": "What's the difference between sandbox and production keys?\nsk_test_ keys run against the same models but do not count toward billed usage or production rate limits; they are\nrate-limited more strictly and are not intended for live traffic. sk_live_ keys are billed and count against your plan's\npooled minutes.\nHow do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 52
+  },
+  {
+    "text": "How do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can\nrequest dedicated capacity independent of shared rate limits.\nBilling\nWhen am I charged?",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 53
+  },
+  {
+    "text": "When am I charged?\n\nFAQ · INT-DOC-011\n\nSubscription charges post on the 1st of each month; usage overage from the prior cycle is billed in arrears on the\nsame invoice. See INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 54
+  },
+  {
+    "text": "How do I update my payment method or get a copy of an invoice?\nDashboard → Billing → Payment Methods (Owner, Admin, or Billing Manager role required). Invoice PDFs are\navailable under Billing → Invoice History, or can be requested from support.\nWhat happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 55
+  },
+  {
+    "text": "What happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).\nCan I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 56
+  },
+  {
+    "text": "Can I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.\nAccount\nHow do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 57
+  },
+  {
+    "text": "How do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,\nDeveloper, or Viewer/Agent Seat — see INT-DOC-009 for what each role can do.\nHow do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 58
+  },
+  {
+    "text": "How do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.\nHow do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 59
+  },
+  {
+    "text": "How do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,\neven by email from an address that looks correct.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 60
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Overview\nintellaMX translates and subtitles video/audio content while preserving regional dialectal nuance, built on the same\nspeech models as intellaVX. It supports Arabic-dialect-to-English, English-to-Arabic-dialect, and dialect-to-MSA\ntranslation, primarily used by broadcasters, streaming platforms, and corporate media teams.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 11
+  },
+  {
+    "text": "Check job status and retrieve output\ncurl -X POST https://api.intella.me/v1/mx/jobs \\\n -H \"Authorization: Bearer sk_live_...\" \\\n -d '{\n \"media_url\": \"https://cdn.example.com/episode12.mp4\",\n \"source_language\": \"ar-EG\",\n \"target_language\": \"en-US\",\n \"output\": \"subtitles\",\n \"format\": \"srt\"\n }'",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 12
+  },
+  {
+    "text": "Maximum file size: 2 GB per job.\n•\nSubtitling jobs process at roughly real-time (1x source runtime).\n•\nDubbing jobs (full voice replacement) take roughly 3x source runtime due to additional TTS and audio-mixing\npasses.\n•\nBatch jobs (season/series uploads) are available on Scale/Enterprise via the bulk endpoint (contact your CSM\nfor access).\nPricing Basis\n\nintellaMX is billed per minute of source media processed, separate from the pooled minutes used by Ziila/intellaVX.\nSee INT-DOC-006 (Pricing and Subscription Plans) (Pricing & Subscription Plans) for current per-minute rates by plan.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 13
+  },
+  {
+    "text": "Known Limitations\n•\nOverlapping speech (multiple speakers talking simultaneously) reduces subtitle timing accuracy; manual timing\nreview is recommended for broadcast-grade output.\n•\nDubbing currently supports a single target voice profile per job; multi-character dubbing with distinct voices is\non the roadmap but not yet available.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 14
+  }
+]

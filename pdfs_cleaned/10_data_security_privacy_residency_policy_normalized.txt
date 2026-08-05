@@ -1,0 +1,69 @@
+Policy Doc · INT-DOC-010
+
+Data Security, Privacy & Residency Policy
+Encryption, data residency options, retention, and incident response
+Data Residency Options
+Deployment
+Where data lives
+Available on
+Standard Cloud
+AWS me-central-1 (UAE region)
+All plans
+Private Cloud
+Dedicated single-tenant cloud instance, region selectable
+Scale, Enterprise
+On-Premise
+Fully deployed within customer's own infrastructure
+Enterprise only
+Encryption
+•
+Data at rest: AES-256.
+•
+Data in transit: TLS 1.2 or higher on all API and dashboard traffic.
+•
+API keys are stored hashed; the full key is only ever shown once at creation time.
+Retention & Deletion
+Call recordings and transcripts follow the retention settings described in INT-DOC-004 (default 180 days,
+configurable up to 3 years on Enterprise). A customer Owner/Admin may request early deletion of specific
+recordings or an entire workspace's data; verified deletion requests are honored within 30 days, with confirmation
+sent to the requesting Owner/Admin once complete.
+Regional Compliance
+intella aligns with the UAE Personal Data Protection Law (PDPL) and the Saudi PDPL for GCC-based customers,
+and can support GDPR-aligned processing terms for EU-linked customers. A Data Processing Agreement (DPA) is
+available on request from support@intella.me or your CSM.
+Sub-Processors
+Sub-processor
+Purpose
+Amazon Web Services (AWS)
+Cloud infrastructure hosting
+Twilio
+Telephony / SIP trunking for Ziila calls
+Stripe
+Payment processing
+Security Incident Response
+In the event of a confirmed security incident affecting customer data, intella notifies affected Owners/Admins within
+72 hours of confirmation, with details on scope, impact, and remediation steps. Support agents should never
+speculate about a possible breach to a customer; route any suspected security incident report immediately to the
+Security team via the internal #sec-incidents escalation channel rather than attempting to resolve it as a normal
+ticket.
+
+Policy Doc · INT-DOC-010
+
+Access Control & Internal Handling of Customer Data
+•
+Support and Success staff can view call transcripts and account metadata needed to resolve a ticket, but
+recordings/transcripts are never exported outside intella's systems (e.g. downloaded to a personal device or
+pasted into a non-approved tool).
+•
+Any AI system (including support copilots) that processes customer transcripts to help resolve a ticket must not
+retain that data beyond the ticket's resolution or use it to train models without the customer's separate written
+consent.
+•
+Enterprise on-premise deployments do not transmit call audio or transcripts to intella's cloud at all — only
+anonymized model-quality metrics are shared back, and only if the customer opts in.
+Handling PII Disclosure Requests
+Requests to export or delete personal data (a caller's own recordings, or a data subject access request under
+regional PDPL/GDPR-aligned processes) must go through the same identity verification required for any sensitive
+account action (see INT-DOC-009), plus confirmation that the requester is either the workspace Owner/Admin or,
+for an individual data subject request, a person whose voice appears in the relevant recording. Do not process a
+PII export or deletion request from an unverified party.

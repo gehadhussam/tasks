@@ -1,0 +1,99 @@
+Company Doc · INT-DOC-001
+
+Company & Product Overview
+Internal reference for Support & Success teams · applies to all Intella products
+About intella
+intella FZ-LLC was founded in 2021 in Dubai, United Arab Emirates, to close the accuracy gap between global
+speech AI and the Arabic-speaking market. Regional offices operate in Riyadh, Saudi Arabia and Cairo, Egypt.
+Rather than fine-tuning a global foundation model, intella builds proprietary Arabic Large and Small Language
+Models (LLMs/SLMs) and speech models from the ground up, covering 25+ Arabic dialects including Egyptian,
+Gulf (Khaleeji), Levantine, and Modern Standard Arabic (MSA).
+intella's flagship benchmark figures, used across sales and support material, are: 95.73% speech-to-text
+accuracy across 25+ dialects, 98% intent recognition on in-scope conversational flows, and up to 3x lead
+conversion when Ziila is used for proactive outbound sales journeys.
+Product Suite
+Product
+Category
+What it does
+Ziila
+Voice AI Agent
+Inbound/outbound conversational voice agent for call centers; handles service calls, IVR replacement, pro
+intellaVX
+Speech-to-Text API
+Developer-facing ASR (automatic speech recognition) REST/streaming API. The foundation layer other p
+intellaCX
+Conversation IntelligencePost-call and real-time analytics: sentiment, churn risk, compliance flagging, and agent scorecards across
+intellaMX
+Media Translation
+Automated dialect-aware translation, subtitling (SRT/VTT) and dubbing for broadcasters and content plat
+Target Industries
+•
+Banking & Financial Services
+•
+Telecommunications
+•
+Government & Public Services
+•
+Insurance
+•
+Healthcare
+•
+Media & Entertainment
+•
+E-commerce & Retail
+•
+Ed-Tech
+•
+Automotive
+•
+Real Estate
+•
+Logistics & Transportation
+Support Channels & Hours
+Standard support hours are Sunday–Thursday, 09:00–21:00 Gulf Standard Time (GST). Enterprise customers with
+an active Premium SLA add-on receive 24/7 coverage for Severity 1 (production-down) issues only.
+Channel
+Availability
+Best for
+support@intella.me
+24/7 intake, replies within SLA window
+Billing, account, general, non-urgent technical
+
+Company Doc · INT-DOC-001
+
+Channel
+Availability
+Best for
+In-app chat (dashboard)
+Standard hours
+Fastest response for logged-in customers
++971-4-XXX-XXXX (phone)
+Standard hours; 24/7 for Enterprise Sev-1
+Production outages, urgent escalations
+Dedicated CSM / TAM
+Scale &amp; Enterprise only
+Account strategy, roadmap, escalation management
+Support Tiers & First-Response SLA
+Plan
+First Response
+Resolution Target (Sev-1)
+Channel
+Starter
+Next business day
+Best effort
+Email
+Growth
+8 business hours
+2 business days
+Email + chat
+Scale
+4 hours (business hours)
+1 business day
+Email + chat + phone, dedicated CSM
+Enterprise
+1 hour, 24/7 for Sev-1
+4 hours
+All channels + named TAM
+For anything involving account access changes, cancellations, refunds, or data disclosure, see INT-DOC-009
+(Account Roles & Authority Verification Policy) before acting. Identity must be verified before any such request
+is processed.

@@ -1,0 +1,96 @@
+Policy Doc · INT-DOC-006 (Pricing and Subscription Plans)
+
+Pricing & Subscription Plans
+Current published plan structure across Ziila, intellaVX, and intellaCX
+Plan Overview
+All plans are billed monthly by default (annual billing available at a 15% discount). Minutes are pooled across Ziila
+voice minutes and intellaVX transcription minutes on the same workspace. intellaCX is an add-on above Growth;
+intellaMX is billed separately on a per-minute usage basis regardless of plan.
+Plan
+Monthly Price (USD)Pooled Minutes/mo
+Overage Rate
+Knowledge BaseSupport
+Starter
+$299
+2,000
+$0.18/min
+5 MB
+Email, next business day
+Growth
+$899
+8,000
+$0.14/min
+25 MB
+Email + chat, 8hr response
+Scale
+$2,400
+25,000
+$0.10/min
+100 MB
+Priority, 4hr response, dedicated CSM
+Enterprise
+Custom
+Custom / dedicated capacity
+Custom
+500 MB+
+24/7 Sev-1, named TAM
+Add-Ons
+Add-on
+Availability
+Price
+intellaCX (Conversation Intelligence)
+Growth and above
+$499/mo flat
+intellaMX (Media Translation)
+All plans
+$0.35/min subtitling, $0.90/min dubbing (Enterprise custom rates available)
+Additional concurrency (Ziila)
+Growth and above
+$150/mo per +10 concurrent calls
+Extra Knowledge Base storage
+All plans
+$25/mo per +10 MB
+Premium 24/7 SLA
+Scale only (standard on Enterprise)
+$600/mo
+Currency & Tax
+Plans are quoted in USD by default; AED and SAR invoicing is available on request for GCC-based customers.
+VAT/tax is applied per the customer's registered billing country and shown as a separate line item on every invoice.
+Minute Pooling & Rollover
+Pooled minutes reset at the start of each billing cycle. Unused minutes do not roll over to the following month on
+Starter, Growth, or Scale. Enterprise contracts may negotiate rollover terms as part of the Master Service
+Agreement (MSA).
+Plan Changes
+•
+Upgrades take effect immediately; the price difference for the remainder of the current cycle is charged pro-rata
+on the next invoice.
+•
+Downgrades take effect at the start of the next billing cycle (no mid-cycle refund of the difference — see
+INT-DOC-008).
+•
+Only an Owner or Admin can change plans (see INT-DOC-009 for role permissions).
+
+Policy Doc · INT-DOC-006 (Pricing and Subscription Plans)
+
+What Counts Toward Pooled Minutes
+Activity
+Counts toward pooled minutes?
+Ziila inbound/outbound call duration
+Yes
+intellaVX batch or streaming transcription
+Yes
+intellaCX analysis of an already-transcribed call
+No — included with the CX add-on
+intellaMX subtitling/dubbing jobs
+No — billed separately per minute of source media
+Sandbox (sk_test_) API calls
+No — sandbox usage is never billed
+Worked Example: Growth Plan Overage
+A Growth customer with an 8,000-minute pool uses 20,800 minutes of combined Ziila + intellaVX usage in a
+calendar month. The first 8,000 minutes are covered by the $899 base fee; the remaining 12,800 minutes are billed
+at the Growth overage rate of $0.14/minute, adding $1,792.00 to that cycle's invoice — for a total charge of
+$2,691.00 before tax. This is the exact scenario referenced in Support Ticket #INT-1077.
+Trial & Demo Terms
+Demo environments provisioned after a sales call include a 14-day sandbox-only trial with no card required.
+Converting to a paid plan at the end of the trial requires adding a payment method and selecting a plan tier; no
+automatic charge occurs at trial end.

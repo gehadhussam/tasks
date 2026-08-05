@@ -1,0 +1,30 @@
+[
+  {
+    "text": "About intella\nintella FZ-LLC was founded in 2021 in Dubai, United Arab Emirates, to close the accuracy gap between global\nspeech AI and the Arabic-speaking market. Regional offices operate in Riyadh, Saudi Arabia and Cairo, Egypt.\nRather than fine-tuning a global foundation model, intella builds proprietary Arabic Large and Small Language\nModels (LLMs/SLMs) and speech models from the ground up, covering 25+ Arabic dialects including Egyptian,\nGulf (Khaleeji), Levantine, and Modern Standard Arabic (MSA).\nintella's flagship benchmark figures, used across sales and support material, are: 95.73% speech-to-text\naccuracy across 25+ dialects, 98% intent recognition on in-scope conversational flows, and up to 3x lead\nconversion when Ziila is used for proactive outbound sales journeys.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 0
+  },
+  {
+    "text": "Speech-to-Text API\nDeveloper-facing ASR (automatic speech recognition) REST/streaming API. The foundation layer other p\nintellaCX\nConversation IntelligencePost-call and real-time analytics: sentiment, churn risk, compliance flagging, and agent scorecards across\nintellaMX",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 1
+  },
+  {
+    "text": "Support Channels & Hours\nStandard support hours are Sunday–Thursday, 09:00–21:00 Gulf Standard Time (GST). Enterprise customers with\nan active Premium SLA add-on receive 24/7 coverage for Severity 1 (production-down) issues only.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 2
+  },
+  {
+    "text": "All channels + named TAM\nFor anything involving account access changes, cancellations, refunds, or data disclosure, see INT-DOC-009\n(Account Roles & Authority Verification Policy) before acting. Identity must be verified before any such request\nis processed.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 3
+  }
+]

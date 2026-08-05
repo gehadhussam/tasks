@@ -1,0 +1,128 @@
+[
+  {
+    "text": "## Overview\nintellaVX is intella's Arabic speech-to-text (ASR) API, delivering 95.73% accuracy across 25+ dialects. It underpins Ziila and intellaCX internally, and is also sold standalone to developers building voice products. It supports both batch (file-based) and real-time streaming transcription.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 61
+  },
+  {
+    "text": "## Authentication\nAll requests require a bearer token. Keys are generated from the dashboard under Settings → API Keys. Sandbox keys are prefixed sktest and do not count against production quota; live keys are prefixed sklive.\n\n`\nAuthorization: Bearer sklive49fa2c8e7b1d4a...\nContent-Type: application/json\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 62
+  },
+  {
+    "text": "## Core Endpoints\n\n Method Endpoint Description \n\n POST /v1/transcribe Submit an audio file (batch) for transcription \n GET /v1/transcribe/{job_id} Retrieve transcription result / job status \n WSS wss://api.intella.me/v1/stream Real-time streaming transcription \n GET /v1/usage Return current billing-period usage in minutes \n GET /v1/languages List supported language/dialect codes",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 63
+  },
+  {
+    "text": "## Batch Transcription Example\n\n`bash\ncurl -X POST https://api.intella.me/v1/transcribe \\\n-H \"Authorization: Bearer sklive...\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n\"audio_url\": \"https://storage.example.com/call.wav\",\n\"language\": \"ar-EG\",\n\"diarization\": true,\n\"profanity_filter\": false\n}'\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 64
+  },
+  {
+    "text": "### Response Schema\n\n`json\n{\n \"jobid\": \"vxjob_8e2f1a\",\n \"status\": \"completed\",\n \"language\": \"ar-EG\",\n \"confidence\": 0.94,\n \"transcript\": \"...\",\n \"words\": [ { \"text\": \"...\", \"start\": 0.42, \"end\": 0.61, \"confidence\": 0.97 } ]\n}\n`\n\nintella Technical Doc · INT-DOC-002\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 65
+  },
+  {
+    "text": "### Connection & Query Parameters\n`\nwss://api.intella.me/v1/stream?encoding=linear16&samplerate=16000&channels=1&language=ar-SA&interimresults=true&punctuate=true\n`\n\n Parameter Type Required Default Allowed Values \n\n encoding string Required none linear16 (raw PCM), mulaw, alaw, opus, flac \n sample_rate integer Required none 8000, 16000, 24000, 44100, 48000 \n channels integer Optional 1 1 (mono), 2 (stereo) \n language string Optional ar-AUTO ar-EG, ar-SA, ar-AE, ar-LEV, ar-MSA, ar-AUTO \n interim_results boolean Optional true true (streams partial hypotheses), false (final only) \n punctuate boolean Optional true Inserts sentence punctuation on final results \n vadsilencems integer Optional 500 Silence (ms) before an utterance boundary is forced \n keepaliveintervalms integer Optional 10000 Interval for server-sent ping frames (see Keepalive below)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 66
+  },
+  {
+    "text": "### Client-to-Server: Audio Frames\nAudio must be sent as raw binary WebSocket messages (opcode 0x2), chunked between 100ms–250ms of audio per frame (e.g. 3,200 bytes per frame for 16kHz/16-bit mono PCM). Do not wrap audio in JSON — binary frames only. JSON text frames (opcode 0x1) are reserved for control messages (see below).",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 67
+  },
+  {
+    "text": "### Client-to-Server: Control Messages (JSON text frames)\n`json\n{ \"type\": \"keepalive\" }\n`\n`json\n{ \"type\": \"finalize\" }\n`\n`json\n{ \"type\": \"close_stream\" }\n`\nfinalize forces the server to flush and return a final result for any buffered audio without closing the socket — useful when a caller goes silent but the call is still active. close_stream performs a graceful shutdown; the server responds with a final metadata message before terminating.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 68
+  },
+  {
+    "text": "### Server-to-Client: Interim Result\n`json\n{\n \"type\": \"results\",\n \"messageid\": \"msg901283\",\n \"is_final\": false,\n \"language\": \"ar-SA\",\n \"start\": 12.40,\n \"duration\": 1.20,\n \"transcript\": \"أبي أستفسر عن حجز\",\n \"confidence\": 0.89\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 69
+  },
+  {
+    "text": "### Server-to-Client: Final Result\n`json\n{\n \"type\": \"results\",\n \"messageid\": \"msg901284\",\n \"is_final\": true,\n \"language\": \"ar-SA\",\n \"start\": 12.40,\n \"duration\": 2.80,\n \"transcript\": \"أبي أستفسر عن حجز الفندق في الرياض الشهر الجاي.\",\n \"confidence\": 0.97,\n \"speaker\": \"speaker_1\"\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 70
+  },
+  {
+    "text": "### Server-to-Client: Metadata (sent on connect and on close)\n`json\n{\n \"type\": \"metadata\",\n \"requestid\": \"req7f2a9c\",\n \"session_started\": \"2026-07-29T17:45:12Z\",\n \"encoding\": \"linear16\",\n \"sample_rate\": 16000,\n \"language\": \"ar-SA\"\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 71
+  },
+  {
+    "text": "## Ping / Pong Keepalive & Timeout Handling\nThe server sends a WebSocket ping control frame every keepaliveintervalms (default 10s). Clients must respond with a pong frame — most WebSocket libraries do this automatically at the protocol level. If no pong is received within 15 seconds of a ping, or no audio/control frame is received from the client for 20 consecutive seconds, the server closes the connection with close code 1006 and reason \"idle_timeout\". Sending the {\"type\": \"keepalive\"} JSON control message resets the idle timer without requiring audio, and is the recommended approach for calls with expected silence gaps (e.g. hold music, IVR menus).",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 72
+  },
+  {
+    "text": "## Dialect Code-Switching in Streaming\nWhen language=ar-AUTO (or any dialect code with code_switching enabled at the account level), intellaVX runs a parallel decoding graph and tags detected language shifts inline. A code-switched final result includes a segments array:\n\n`json\n{\n \"type\": \"results\",\n \"is_final\": true,\n \"transcript\": \"أنا محتاج أعمل reset للـ password بتاعي\",\n \"segments\": [\n { \"text\": \"أنا محتاج أعمل\", \"language\": \"ar-EG\", \"start\": 0.0, \"end\": 1.1 },\n { \"text\": \"reset\", \"language\": \"en-US\", \"start\": 1.1, \"end\": 1.4 },\n { \"text\": \"للـ password بتاعي\", \"language\": \"ar-EG\", \"start\": 1.4, \"end\": 2.3 }\n ],\n \"confidence\": 0.95\n}\n`\n\nintella Technical Doc · INT-DOC-002\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 73
+  },
+  {
+    "text": "## Supported Audio\n* Formats: WAV, MP3, FLAC, linear16 (PCM), mulaw\n* Sample rates: 8kHz (telephony) or 16kHz (recommended for highest accuracy)\n* Max batch file size: 500MB / up to 4 hours duration\n* Streaming session limit: 30 minutes per WebSocket connection — reconnect required for longer sessions (see Known Limitations and Ticket #INT-1042 for a worked reconnect pattern)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 74
+  },
+  {
+    "text": "## Supported Dialect Codes (subset)\n\n Code Dialect \n\n ar-EG Egyptian Arabic \n ar-SA Saudi / Najdi Arabic \n ar-AE Emirati Gulf Arabic \n ar-LEV Levantine (Jordan, Lebanon, Syria, Palestine) \n ar-MSA Modern Standard Arabic \n en-US / en-GB English (code-switching supported)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 75
+  },
+  {
+    "text": "## Error Codes\n\n Code HTTP/Close Status Meaning Resolution \n\n VX-4001 400 Invalid or unsupported audio format Convert to WAV/MP3/FLAC before upload \n VX-4002 400 Unsupported language code Check GET /v1/languages for valid codes \n VX-4010 401 Invalid or missing API key Verify key and environment (test vs live) \n VX-4290 429 Rate limit exceeded Back off and retry; see Rate Limits below \n VX-5001 500 Processing timeout on very large files Split file or contact support \n VX-5031 503 Streaming region temporarily unavailable Retry with exponential backoff \n VX-1006 WS close 1006 Idle timeout — no pong/audio within window Implement keepalive; see Ping/Pong section \n VX-1011 WS close 1011 Server error mid-stream Reconnect and resume from last confirmed timestamp",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 76
+  },
+  {
+    "text": "## Rate Limits\n\n Plan Requests/min Concurrent streams \n\n Starter 20 2 \n Growth 60 8 \n Scale 300 30 \n Enterprise Custom / dedicated capacity Custom",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 77
+  },
+  {
+    "text": "## Known Limitations\n* Streaming WebSocket sessions auto-terminate at 30 minutes; client must reconnect and resume for longer calls. This is the single most common cause of \"unexpected disconnect\" tickets — see Ticket #INT-1042.\n* First-byte streaming latency SLA of <800ms applies to Scale and Enterprise only; Starter/Growth are best-effort and may see 1.5–2.5s latency under load.\n* Heavy background noise (e.g. open-floor call centers without noise suppression) can reduce accuracy by 5-12 points; enabling the optional noise_profile: \"callcenter\" parameter mitigates most of this.\n* Code-switching segments output is only available on streaming connections with interim_results=true; batch transcription code-switching returns a flat transcript without segment boundaries.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 78
+  }
+]

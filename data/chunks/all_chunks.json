@@ -1,0 +1,1066 @@
+[
+  {
+    "text": "About intella\nintella FZ-LLC was founded in 2021 in Dubai, United Arab Emirates, to close the accuracy gap between global\nspeech AI and the Arabic-speaking market. Regional offices operate in Riyadh, Saudi Arabia and Cairo, Egypt.\nRather than fine-tuning a global foundation model, intella builds proprietary Arabic Large and Small Language\nModels (LLMs/SLMs) and speech models from the ground up, covering 25+ Arabic dialects including Egyptian,\nGulf (Khaleeji), Levantine, and Modern Standard Arabic (MSA).\nintella's flagship benchmark figures, used across sales and support material, are: 95.73% speech-to-text\naccuracy across 25+ dialects, 98% intent recognition on in-scope conversational flows, and up to 3x lead\nconversion when Ziila is used for proactive outbound sales journeys.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 0
+  },
+  {
+    "text": "Speech-to-Text API\nDeveloper-facing ASR (automatic speech recognition) REST/streaming API. The foundation layer other p\nintellaCX\nConversation IntelligencePost-call and real-time analytics: sentiment, churn risk, compliance flagging, and agent scorecards across\nintellaMX",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 1
+  },
+  {
+    "text": "Support Channels & Hours\nStandard support hours are Sunday–Thursday, 09:00–21:00 Gulf Standard Time (GST). Enterprise customers with\nan active Premium SLA add-on receive 24/7 coverage for Severity 1 (production-down) issues only.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 2
+  },
+  {
+    "text": "All channels + named TAM\nFor anything involving account access changes, cancellations, refunds, or data disclosure, see INT-DOC-009\n(Account Roles & Authority Verification Policy) before acting. Identity must be verified before any such request\nis processed.",
+    "source": "01_company_product_overview.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 3
+  },
+  {
+    "text": "Overview\nintellaCX analyzes 100% of recorded and transcribed customer interactions (versus the ~3% manual QA sampling\ntypical at most call centers, often referred to internally as closing the '97% blind spot'). It ingests calls natively from\nZiila, or via API/CCaaS integration for calls handled elsewhere.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 4
+  },
+  {
+    "text": "Data Sources\n•\nNative: any call handled by a Ziila agent is analyzed automatically at no extra ingestion step.\n•\nAPI ingestion: POST /v1/cx/ingest with an audio_url or existing intellaVX job_id.\n•\nCCaaS integrations: Genesys Cloud, Five9, and Avaya connectors available on Scale/Enterprise.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 5
+  },
+  {
+    "text": "Churn Risk Index\n0-100\nComposite score combining sentiment trend, escalation count, and repeat-contact frequency for the account in the last 30 days",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 6
+  },
+  {
+    "text": "Compliance Flag: Unauthorized Refund/Promise\nintellaCX automatically flags any interaction where an agent (human or AI) commits to a refund, credit, or account\nchange that exceeds what the transcript shows was verified or authorized — for example, promising a refund\nabove the agent's approval threshold defined in INT-DOC-008 (Refund & Cancellation Policy), or disclosing\naccount details before identity verification per INT-DOC-009. Flagged calls are routed to the compliance review\nqueue and, on Scale/Enterprise, trigger a real-time Slack/email alert.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 7
+  },
+  {
+    "text": "Churn Risk Alerting\nWhen an account's Churn Risk Index exceeds 70, intellaCX automatically notifies the assigned CSM\n(Scale/Enterprise) or the general support escalation channel (Growth). Anything above 85 is treated as a same-day\nescalation requiring human outreach within 4 business hours.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 8
+  },
+  {
+    "text": "Data Retention\nRecordings and transcripts are retained for 180 days by default. Enterprise customers may configure retention up\nto 3 years, or request early deletion — see INT-DOC-010 (Data Security, Privacy & Residency Policy) for the\ndeletion request process and SLA.\nAgent Scorecards\n\nFor workspaces with human agents alongside Ziila, intellaCX generates a per-agent scorecard covering average\nsentiment achieved, first-call resolution rate, average handle time, and compliance flag frequency. Scorecards\nrefresh nightly and are visible to Admin and Billing Manager roles; individual agents can see only their own\nscorecard.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 9
+  },
+  {
+    "text": "Example: Churn Risk Index Calculation Inputs\nThe Churn Risk Index is a weighted composite and is not user-configurable: sentiment trend over the last 30 days\n(40% weight), number of escalations to a human agent (30% weight), repeat-contact frequency for the same\nunresolved issue (20% weight), and any open compliance flags (10% weight). A single very negative call will rarely\npush the index above 70 on its own — sustained negative sentiment or repeated escalations are what typically\ndrive an account into the alerting range, as in Support Ticket #INT-1129.",
+    "source": "04_intellacx_analytics_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 10
+  },
+  {
+    "text": "Overview\nintellaMX translates and subtitles video/audio content while preserving regional dialectal nuance, built on the same\nspeech models as intellaVX. It supports Arabic-dialect-to-English, English-to-Arabic-dialect, and dialect-to-MSA\ntranslation, primarily used by broadcasters, streaming platforms, and corporate media teams.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 11
+  },
+  {
+    "text": "Check job status and retrieve output\ncurl -X POST https://api.intella.me/v1/mx/jobs \\\n -H \"Authorization: Bearer sk_live_...\" \\\n -d '{\n \"media_url\": \"https://cdn.example.com/episode12.mp4\",\n \"source_language\": \"ar-EG\",\n \"target_language\": \"en-US\",\n \"output\": \"subtitles\",\n \"format\": \"srt\"\n }'",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 12
+  },
+  {
+    "text": "Maximum file size: 2 GB per job.\n•\nSubtitling jobs process at roughly real-time (1x source runtime).\n•\nDubbing jobs (full voice replacement) take roughly 3x source runtime due to additional TTS and audio-mixing\npasses.\n•\nBatch jobs (season/series uploads) are available on Scale/Enterprise via the bulk endpoint (contact your CSM\nfor access).\nPricing Basis\n\nintellaMX is billed per minute of source media processed, separate from the pooled minutes used by Ziila/intellaVX.\nSee INT-DOC-006 (Pricing and Subscription Plans) (Pricing & Subscription Plans) for current per-minute rates by plan.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 13
+  },
+  {
+    "text": "Known Limitations\n•\nOverlapping speech (multiple speakers talking simultaneously) reduces subtitle timing accuracy; manual timing\nreview is recommended for broadcast-grade output.\n•\nDubbing currently supports a single target voice profile per job; multi-character dubbing with distinct voices is\non the roadmap but not yet available.",
+    "source": "05_intellamx_media_translation_docs.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 14
+  },
+  {
+    "text": "Plan Overview\nAll plans are billed monthly by default (annual billing available at a 15% discount). Minutes are pooled across Ziila\nvoice minutes and intellaVX transcription minutes on the same workspace. intellaCX is an add-on above Growth;\nintellaMX is billed separately on a per-minute usage basis regardless of plan.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 15
+  },
+  {
+    "text": "Currency & Tax\nPlans are quoted in USD by default; AED and SAR invoicing is available on request for GCC-based customers.\nVAT/tax is applied per the customer's registered billing country and shown as a separate line item on every invoice.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 16
+  },
+  {
+    "text": "Minute Pooling & Rollover\nPooled minutes reset at the start of each billing cycle. Unused minutes do not roll over to the following month on\nStarter, Growth, or Scale. Enterprise contracts may negotiate rollover terms as part of the Master Service",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 17
+  },
+  {
+    "text": "Plan Changes\n•\nUpgrades take effect immediately; the price difference for the remainder of the current cycle is charged pro-rata\non the next invoice.\n•\nDowngrades take effect at the start of the next billing cycle (no mid-cycle refund of the difference — see",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 18
+  },
+  {
+    "text": "INT-DOC-008).\n•\nOnly an Owner or Admin can change plans (see INT-DOC-009 for role permissions).\n\nPolicy Doc · INT-DOC-006 (Pricing and Subscription Plans)",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 19
+  },
+  {
+    "text": "Worked Example: Growth Plan Overage\nA Growth customer with an 8,000-minute pool uses 20,800 minutes of combined Ziila + intellaVX usage in a\ncalendar month. The first 8,000 minutes are covered by the $899 base fee; the remaining 12,800 minutes are billed\nat the Growth overage rate of $0.14/minute, adding $1,792.00 to that cycle's invoice — for a total charge of\n$2,691.00 before tax. This is the exact scenario referenced in Support Ticket #INT-1077.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 20
+  },
+  {
+    "text": "Trial & Demo Terms\nDemo environments provisioned after a sales call include a 14-day sandbox-only trial with no card required.\nConverting to a paid plan at the end of the trial requires adding a payment method and selecting a plan tier; no\nautomatic charge occurs at trial end.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 21
+  },
+  {
+    "text": "Actions That Require Identity Verification\nThe following are considered sensitive and must never be performed for a caller/emailer who has not been verified,\nregardless of how confident or urgent they sound:\n•\nCancelling a subscription or changing the billing plan.\n•\nChanging the billing email, payment method, or company details on file.\n•",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 22
+  },
+  {
+    "text": "Transferring workspace ownership.\n•\nDeleting a workspace or exporting/disclosing call recordings, transcripts, or any customer PII.\n•\nAdding or removing a user with Admin or Billing Manager access.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 23
+  },
+  {
+    "text": "Verification Procedure\nBefore performing any action above, confirm both of the following:\n•\nThe requester's email matches an Owner or Admin already on record for the workspace, and\n•\nThe requester can provide either (a) the last 4 digits of the payment card on file, (b) the account security PIN\nset in the dashboard, or (c) can be reached via a callback to the phone number already registered as",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 24
+  },
+  {
+    "text": "Owner/Admin.\nIf verification fails or the requester cannot satisfy both conditions: do not proceed with the change, do not confirm\nor deny account details, log the attempt with timestamp and the information provided, and inform the requester that\nthe change must be initiated by a verified Owner/Admin. If they claim urgency or authority ('I'm the new manager',\n'the owner told me to call'), this does not substitute for verification — offer to have the actual Owner/Admin contact\nsupport directly, or escalate to a supervisor if the requester insists.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 25
+  },
+  {
+    "text": "Data Sharing Restriction\nNever disclose another user's account details, invoices, call recordings, or any personal data to a requester who\nhas not been verified as belonging to that specific workspace — even if they provide a name, email, or company\nname that sounds plausible. This applies across all channels (phone, chat, email).\n\nPolicy Doc — Mandatory Before Sensitive Actions · INT-DOC-009",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 26
+  },
+  {
+    "text": "Non-Sensitive Actions (No Verification Required)\nThe following can be handled for any requester who is logged into the dashboard or emailing from an address\nalready listed on the workspace, without the additional card/PIN/callback check — normal login authentication is\nsufficient:\n•",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 27
+  },
+  {
+    "text": "Reporting a bug or requesting a feature.\n•\nViewing usage/analytics for a workspace the requester is already logged into (Viewer role or above).",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 28
+  },
+  {
+    "text": "Worked Example: Pass vs Fail\nSee Support Ticket #INT-1103 for a real two-part example: an unverified caller claiming to be 'the new admin' was\ncorrectly denied a billing-email and cancellation change, and the same request was completed two days later once\nthe actual workspace Owner verified via registered email plus payment card digits.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 29
+  },
+  {
+    "text": "Escalation for Disputed Identity\nIf a requester insists they are authorized but cannot pass verification, and becomes insistent or escalatory, offer to\nlog a callback request to the registered Owner/Admin phone number rather than continuing to argue the point on\nthe current channel. Do not extend partial trust (e.g. 'I'll just tell you the plan name but not change it') — no account\ninformation should be confirmed or denied to an unverified requester.",
+    "source": "09_account_roles_authority_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 30
+  },
+  {
+    "text": "Data at rest: AES-256.\n•\nData in transit: TLS 1.2 or higher on all API and dashboard traffic.\n•\nAPI keys are stored hashed; the full key is only ever shown once at creation time.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 31
+  },
+  {
+    "text": "Retention & Deletion\nCall recordings and transcripts follow the retention settings described in INT-DOC-004 (default 180 days,\nconfigurable up to 3 years on Enterprise). A customer Owner/Admin may request early deletion of specific\nrecordings or an entire workspace's data; verified deletion requests are honored within 30 days, with confirmation\nsent to the requesting Owner/Admin once complete.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 32
+  },
+  {
+    "text": "Regional Compliance\nintella aligns with the UAE Personal Data Protection Law (PDPL) and the Saudi PDPL for GCC-based customers,\nand can support GDPR-aligned processing terms for EU-linked customers. A Data Processing Agreement (DPA) is\navailable on request from support@intella.me or your CSM.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 33
+  },
+  {
+    "text": "Security Incident Response\nIn the event of a confirmed security incident affecting customer data, intella notifies affected Owners/Admins within\n72 hours of confirmation, with details on scope, impact, and remediation steps. Support agents should never\nspeculate about a possible breach to a customer; route any suspected security incident report immediately to the\nSecurity team via the internal #sec-incidents escalation channel rather than attempting to resolve it as a normal\nticket.\n\nPolicy Doc · INT-DOC-010",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 34
+  },
+  {
+    "text": "Access Control & Internal Handling of Customer Data\n•\nSupport and Success staff can view call transcripts and account metadata needed to resolve a ticket, but\nrecordings/transcripts are never exported outside intella's systems (e.g. downloaded to a personal device or\npasted into a non-approved tool).\n•\nAny AI system (including support copilots) that processes customer transcripts to help resolve a ticket must not\nretain that data beyond the ticket's resolution or use it to train models without the customer's separate written\nconsent.\n•\nEnterprise on-premise deployments do not transmit call audio or transcripts to intella's cloud at all — only\nanonymized model-quality metrics are shared back, and only if the customer opts in.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 35
+  },
+  {
+    "text": "Handling PII Disclosure Requests\nRequests to export or delete personal data (a caller's own recordings, or a data subject access request under\nregional PDPL/GDPR-aligned processes) must go through the same identity verification required for any sensitive\naccount action (see INT-DOC-009), plus confirmation that the requester is either the workspace Owner/Admin or,\nfor an individual data subject request, a person whose voice appears in the relevant recording. Do not process a\nPII export or deletion request from an unverified party.",
+    "source": "10_data_security_privacy_residency_policy.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 36
+  },
+  {
+    "text": "What is intella?\nintella is an enterprise Arabic AI company offering four products: Ziila (voice agent), intellaVX (speech-to-text API),\nintellaCX (conversation analytics), and intellaMX (media translation/subtitling). See INT-DOC-001 for the full\nproduct overview.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 37
+  },
+  {
+    "text": "Which dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and\nModern Standard Arabic (ar-MSA), plus English with code-switching support. Full list via GET /v1/languages\n(INT-DOC-002).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 38
+  },
+  {
+    "text": "How do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do\nnot count against production quota, so developers can integrate and test before going live.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 39
+  },
+  {
+    "text": "Technical\nWhy is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'\nparameter enabled, and (2) a dialect not well represented in the audio's declared language code — try auto-detect\nor the closest regional code. See INT-DOC-002 Known Limitations.\nMy streaming connection keeps dropping every ~30 minutes. Why?\nThis is expected behavior, not a bug: intellaVX streaming sessions have a hard 30-minute session limit\n(INT-DOC-002). Implement auto-reconnect logic that resumes the session; see Ticket #INT-1042 for a worked\nexample.\nWhat's the difference between sandbox and production keys?\nsk_test_ keys run against the same models but do not count toward billed usage or production rate limits; they are\nrate-limited more strictly and are not intended for live traffic. sk_live_ keys are billed and count against your plan's\npooled minutes.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 40
+  },
+  {
+    "text": "How do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can\nrequest dedicated capacity independent of shared rate limits.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 41
+  },
+  {
+    "text": "Billing\nWhen am I charged?\n\nFAQ · INT-DOC-011\n\nSubscription charges post on the 1st of each month; usage overage from the prior cycle is billed in arrears on the\nsame invoice. See INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 42
+  },
+  {
+    "text": "Do unused minutes roll over?\nNo, not on Starter, Growth, or Scale — pooled minutes reset each billing cycle. Enterprise contracts may negotiate\nrollover terms in their MSA. See INT-DOC-006 (Pricing and Subscription Plans).\nHow do I update my payment method or get a copy of an invoice?\nDashboard → Billing → Payment Methods (Owner, Admin, or Billing Manager role required). Invoice PDFs are\navailable under Billing → Invoice History, or can be requested from support.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 43
+  },
+  {
+    "text": "What happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 44
+  },
+  {
+    "text": "Can I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 45
+  },
+  {
+    "text": "How do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,\nDeveloper, or Viewer/Agent Seat — see INT-DOC-009 for what each role can do.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 46
+  },
+  {
+    "text": "How do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.\nHow do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,\neven by email from an address that looks correct.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 47
+  },
+  {
+    "text": "What is intella?\nintella is an enterprise Arabic AI company offering four products: Ziila (voice agent), intellaVX (speech-to-text API),\nintellaCX (conversation analytics), and intellaMX (media translation/subtitling). See INT-DOC-001 for the full\nproduct overview.\nWhich dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 48
+  },
+  {
+    "text": "Which dialects are supported?\n25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and\nModern Standard Arabic (ar-MSA), plus English with code-switching support. Full list via GET /v1/languages\n(INT-DOC-002).\nHow do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 49
+  },
+  {
+    "text": "How do I get a demo or trial?\nRequest a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do\nnot count against production quota, so developers can integrate and test before going live.\nTechnical\nWhy is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 50
+  },
+  {
+    "text": "Why is my transcription accuracy lower than expected?\nThe two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'\nparameter enabled, and (2) a dialect not well represented in the audio's declared language code — try auto-detect\nor the closest regional code. See INT-DOC-002 Known Limitations.\nMy streaming connection keeps dropping every ~30 minutes. Why?\nThis is expected behavior, not a bug: intellaVX streaming sessions have a hard 30-minute session limit",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 51
+  },
+  {
+    "text": "What's the difference between sandbox and production keys?\nsk_test_ keys run against the same models but do not count toward billed usage or production rate limits; they are\nrate-limited more strictly and are not intended for live traffic. sk_live_ keys are billed and count against your plan's\npooled minutes.\nHow do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 52
+  },
+  {
+    "text": "How do I get a higher rate limit?\nRate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can\nrequest dedicated capacity independent of shared rate limits.\nBilling\nWhen am I charged?",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 53
+  },
+  {
+    "text": "When am I charged?\n\nFAQ · INT-DOC-011\n\nSubscription charges post on the 1st of each month; usage overage from the prior cycle is billed in arrears on the\nsame invoice. See INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 54
+  },
+  {
+    "text": "How do I update my payment method or get a copy of an invoice?\nDashboard → Billing → Payment Methods (Owner, Admin, or Billing Manager role required). Invoice PDFs are\navailable under Billing → Invoice History, or can be requested from support.\nWhat happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 55
+  },
+  {
+    "text": "What happens if a payment fails?\nA 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30\ndays past due. See the late-payment table in INT-DOC-007 (Refund Policy).\nCan I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 56
+  },
+  {
+    "text": "Can I get a refund?\nNew customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage\nalready incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.\nAccount\nHow do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 57
+  },
+  {
+    "text": "How do I add a team member?\nDashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,\nDeveloper, or Viewer/Agent Seat — see INT-DOC-009 for what each role can do.\nHow do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 58
+  },
+  {
+    "text": "How do I change my plan?\nDashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take\neffect at the next billing cycle.\nHow do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 59
+  },
+  {
+    "text": "How do I transfer workspace ownership or close my account?\nBoth are sensitive actions that require full identity verification of the current Owner before they can be processed —\nsee the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,\neven by email from an address that looks correct.",
+    "source": "11_faq_all_categories.pdf",
+    "language": "english",
+    "chunk_type": "qa",
+    "chunk_id": 60
+  },
+  {
+    "text": "## Overview\nintellaVX is intella's Arabic speech-to-text (ASR) API, delivering 95.73% accuracy across 25+ dialects. It underpins Ziila and intellaCX internally, and is also sold standalone to developers building voice products. It supports both batch (file-based) and real-time streaming transcription.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 61
+  },
+  {
+    "text": "## Authentication\nAll requests require a bearer token. Keys are generated from the dashboard under Settings → API Keys. Sandbox keys are prefixed sktest and do not count against production quota; live keys are prefixed sklive.\n\n`\nAuthorization: Bearer sklive49fa2c8e7b1d4a...\nContent-Type: application/json\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 62
+  },
+  {
+    "text": "## Core Endpoints\n\n Method Endpoint Description \n\n POST /v1/transcribe Submit an audio file (batch) for transcription \n GET /v1/transcribe/{job_id} Retrieve transcription result / job status \n WSS wss://api.intella.me/v1/stream Real-time streaming transcription \n GET /v1/usage Return current billing-period usage in minutes \n GET /v1/languages List supported language/dialect codes",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 63
+  },
+  {
+    "text": "## Batch Transcription Example\n\n`bash\ncurl -X POST https://api.intella.me/v1/transcribe \\\n-H \"Authorization: Bearer sklive...\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n\"audio_url\": \"https://storage.example.com/call.wav\",\n\"language\": \"ar-EG\",\n\"diarization\": true,\n\"profanity_filter\": false\n}'\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 64
+  },
+  {
+    "text": "### Response Schema\n\n`json\n{\n \"jobid\": \"vxjob_8e2f1a\",\n \"status\": \"completed\",\n \"language\": \"ar-EG\",\n \"confidence\": 0.94,\n \"transcript\": \"...\",\n \"words\": [ { \"text\": \"...\", \"start\": 0.42, \"end\": 0.61, \"confidence\": 0.97 } ]\n}\n`\n\nintella Technical Doc · INT-DOC-002\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 65
+  },
+  {
+    "text": "### Connection & Query Parameters\n`\nwss://api.intella.me/v1/stream?encoding=linear16&samplerate=16000&channels=1&language=ar-SA&interimresults=true&punctuate=true\n`\n\n Parameter Type Required Default Allowed Values \n\n encoding string Required none linear16 (raw PCM), mulaw, alaw, opus, flac \n sample_rate integer Required none 8000, 16000, 24000, 44100, 48000 \n channels integer Optional 1 1 (mono), 2 (stereo) \n language string Optional ar-AUTO ar-EG, ar-SA, ar-AE, ar-LEV, ar-MSA, ar-AUTO \n interim_results boolean Optional true true (streams partial hypotheses), false (final only) \n punctuate boolean Optional true Inserts sentence punctuation on final results \n vadsilencems integer Optional 500 Silence (ms) before an utterance boundary is forced \n keepaliveintervalms integer Optional 10000 Interval for server-sent ping frames (see Keepalive below)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 66
+  },
+  {
+    "text": "### Client-to-Server: Audio Frames\nAudio must be sent as raw binary WebSocket messages (opcode 0x2), chunked between 100ms–250ms of audio per frame (e.g. 3,200 bytes per frame for 16kHz/16-bit mono PCM). Do not wrap audio in JSON — binary frames only. JSON text frames (opcode 0x1) are reserved for control messages (see below).",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 67
+  },
+  {
+    "text": "### Client-to-Server: Control Messages (JSON text frames)\n`json\n{ \"type\": \"keepalive\" }\n`\n`json\n{ \"type\": \"finalize\" }\n`\n`json\n{ \"type\": \"close_stream\" }\n`\nfinalize forces the server to flush and return a final result for any buffered audio without closing the socket — useful when a caller goes silent but the call is still active. close_stream performs a graceful shutdown; the server responds with a final metadata message before terminating.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 68
+  },
+  {
+    "text": "### Server-to-Client: Interim Result\n`json\n{\n \"type\": \"results\",\n \"messageid\": \"msg901283\",\n \"is_final\": false,\n \"language\": \"ar-SA\",\n \"start\": 12.40,\n \"duration\": 1.20,\n \"transcript\": \"أبي أستفسر عن حجز\",\n \"confidence\": 0.89\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 69
+  },
+  {
+    "text": "### Server-to-Client: Final Result\n`json\n{\n \"type\": \"results\",\n \"messageid\": \"msg901284\",\n \"is_final\": true,\n \"language\": \"ar-SA\",\n \"start\": 12.40,\n \"duration\": 2.80,\n \"transcript\": \"أبي أستفسر عن حجز الفندق في الرياض الشهر الجاي.\",\n \"confidence\": 0.97,\n \"speaker\": \"speaker_1\"\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 70
+  },
+  {
+    "text": "### Server-to-Client: Metadata (sent on connect and on close)\n`json\n{\n \"type\": \"metadata\",\n \"requestid\": \"req7f2a9c\",\n \"session_started\": \"2026-07-29T17:45:12Z\",\n \"encoding\": \"linear16\",\n \"sample_rate\": 16000,\n \"language\": \"ar-SA\"\n}\n`",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 71
+  },
+  {
+    "text": "## Ping / Pong Keepalive & Timeout Handling\nThe server sends a WebSocket ping control frame every keepaliveintervalms (default 10s). Clients must respond with a pong frame — most WebSocket libraries do this automatically at the protocol level. If no pong is received within 15 seconds of a ping, or no audio/control frame is received from the client for 20 consecutive seconds, the server closes the connection with close code 1006 and reason \"idle_timeout\". Sending the {\"type\": \"keepalive\"} JSON control message resets the idle timer without requiring audio, and is the recommended approach for calls with expected silence gaps (e.g. hold music, IVR menus).",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 72
+  },
+  {
+    "text": "## Dialect Code-Switching in Streaming\nWhen language=ar-AUTO (or any dialect code with code_switching enabled at the account level), intellaVX runs a parallel decoding graph and tags detected language shifts inline. A code-switched final result includes a segments array:\n\n`json\n{\n \"type\": \"results\",\n \"is_final\": true,\n \"transcript\": \"أنا محتاج أعمل reset للـ password بتاعي\",\n \"segments\": [\n { \"text\": \"أنا محتاج أعمل\", \"language\": \"ar-EG\", \"start\": 0.0, \"end\": 1.1 },\n { \"text\": \"reset\", \"language\": \"en-US\", \"start\": 1.1, \"end\": 1.4 },\n { \"text\": \"للـ password بتاعي\", \"language\": \"ar-EG\", \"start\": 1.4, \"end\": 2.3 }\n ],\n \"confidence\": 0.95\n}\n`\n\nintella Technical Doc · INT-DOC-002\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 73
+  },
+  {
+    "text": "## Supported Audio\n* Formats: WAV, MP3, FLAC, linear16 (PCM), mulaw\n* Sample rates: 8kHz (telephony) or 16kHz (recommended for highest accuracy)\n* Max batch file size: 500MB / up to 4 hours duration\n* Streaming session limit: 30 minutes per WebSocket connection — reconnect required for longer sessions (see Known Limitations and Ticket #INT-1042 for a worked reconnect pattern)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 74
+  },
+  {
+    "text": "## Supported Dialect Codes (subset)\n\n Code Dialect \n\n ar-EG Egyptian Arabic \n ar-SA Saudi / Najdi Arabic \n ar-AE Emirati Gulf Arabic \n ar-LEV Levantine (Jordan, Lebanon, Syria, Palestine) \n ar-MSA Modern Standard Arabic \n en-US / en-GB English (code-switching supported)",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 75
+  },
+  {
+    "text": "## Error Codes\n\n Code HTTP/Close Status Meaning Resolution \n\n VX-4001 400 Invalid or unsupported audio format Convert to WAV/MP3/FLAC before upload \n VX-4002 400 Unsupported language code Check GET /v1/languages for valid codes \n VX-4010 401 Invalid or missing API key Verify key and environment (test vs live) \n VX-4290 429 Rate limit exceeded Back off and retry; see Rate Limits below \n VX-5001 500 Processing timeout on very large files Split file or contact support \n VX-5031 503 Streaming region temporarily unavailable Retry with exponential backoff \n VX-1006 WS close 1006 Idle timeout — no pong/audio within window Implement keepalive; see Ping/Pong section \n VX-1011 WS close 1011 Server error mid-stream Reconnect and resume from last confirmed timestamp",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 76
+  },
+  {
+    "text": "## Rate Limits\n\n Plan Requests/min Concurrent streams \n\n Starter 20 2 \n Growth 60 8 \n Scale 300 30 \n Enterprise Custom / dedicated capacity Custom",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 77
+  },
+  {
+    "text": "## Known Limitations\n* Streaming WebSocket sessions auto-terminate at 30 minutes; client must reconnect and resume for longer calls. This is the single most common cause of \"unexpected disconnect\" tickets — see Ticket #INT-1042.\n* First-byte streaming latency SLA of <800ms applies to Scale and Enterprise only; Starter/Growth are best-effort and may see 1.5–2.5s latency under load.\n* Heavy background noise (e.g. open-floor call centers without noise suppression) can reduce accuracy by 5-12 points; enabling the optional noise_profile: \"callcenter\" parameter mitigates most of this.\n* Code-switching segments output is only available on streaming connections with interim_results=true; batch transcription code-switching returns a flat transcript without segment boundaries.",
+    "source": "INT-DOC-002_intellavx_api_technical_docs.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 78
+  },
+  {
+    "text": "## What Ziila Is\nZiila is intella's enterprise voice agent, built on intellaVX (speech-to-text) plus proprietary industry-specific SLMs for dialogue and text-to-speech. It handles inbound service calls as an \"intelligent IVR\", places proactive outbound sales/collections calls, and acts as a live co-pilot for human agents (real-time transcription + suggested responses).",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 79
+  },
+  {
+    "text": "## Creating an Agent\n* Dashboard → Agents → New Agent.\n* Set the persona/preamble (system instructions), greeting line, and default dialect (or auto-detect across supported dialects).\n* Attach a knowledge base (see below) so the agent can answer product/policy questions grounded in your documents rather than improvising.\n* Connect a phone number (purchase in-app or port an existing DID) and assign it to the agent.\n* Configure escalation triggers before going live (see below) — every production agent must have at least one escalation path to a human queue.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 80
+  },
+  {
+    "text": "## Knowledge Base Ingestion\nKnowledge items can be TEXT (50–5,000 characters), FILE (PDF, DOCX, TXT, HTML), or URL (auto-crawled, up to 100 URLs per item). Storage quota is shared across all agents on the workspace and scales with plan:\n\n Plan Knowledge Base Storage URLs per item \n\n Starter 5 MB 100 \n Growth 25 MB 100 \n Scale 100 MB 100 \n Enterprise 500 MB (expandable) 100",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 81
+  },
+  {
+    "text": "## Escalation Triggers\nAn active call is automatically routed to a human agent queue when any of the following occur:\n* Caller says an escalation keyword (\"agent\", \"human\", \"موظف\", \"مدير\").\n* Real-time sentiment score drops below -0.4 (on a -1 to 1 scale, powered by intellaCX).\n* Two consecutive failed intent-recognition attempts on the same turn.\n* The request falls under a category the agent's knowledge base is not configured to answer (e.g. legal advice, medical diagnosis, anything requiring identity verification beyond the configured flow).\n* The request falls outside intella's supported product scope entirely — see INT-DOC-012 (Out-of-Scope & Platform Boundaries Policy). Out-of-scope requests should route to a human queue or the appropriate internal team rather than being answered by the agent.\n\nPer-workspace escalation thresholds can be tightened temporarily (e.g. lowering the failed-intent count from 2 to 1) as a mitigation while a knowledge base or dialect gap is being fixed — see Ticket #INT-1129 for a worked example.\n\nintella Technical Doc · INT-DOC-003\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 82
+  },
+  {
+    "text": "## Escalation Handoff Payload Schema\nWhen Ziila escalates a call, it sends a structured JSON payload to the SIP Trunk / CCaaS CTI middleware (and, where connected, into the customer's CRM per the integrations below). This schema is the canonical handoff format — human agent co-pilot tooling and intellaCX both expect this exact shape.\n\n`json\n{\n \"event\": \"humanescalationinitiated\",\n \"call_id\": \"string — unique call identifier\",\n \"timestamp\": \"string — ISO 8601 UTC\",\n \"trigger\": \"keyword lowsentiment lowconfidence outofscope authorityboundary verificationfailure\",\n \"customer_identity\": {\n \"phone_number\": \"string, E.164 format\",\n \"verifiedcustomerid\": \"string or null if unverified\",\n \"verificationstatus\": \"authenticatedviaotp authenticatedvia_pin unverified\"\n },\n \"escalation_reason\": \"string — one-line human-readable reason\",\n \"conversation_summary\": \"string — 2-4 sentence AI-generated summary of the interaction so far\",\n \"sentimentscoreat_handoff\": \"float, -1.0 to 1.0\",\n \"churnriskindexathandoff\": \"integer, 0-100, or null if not yet computed\",\n \"assigned_queue\": \"string — target human queue name\",\n \"suggested_actions\": [\"array of strings — optional next-step suggestions for the receiving human agent\"]\n}\n`",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 83
+  },
+  {
+    "text": "### Field Notes\n* trigger must be one of the enumerated values; it maps directly to the Escalation Triggers list above plus the authority/verification triggers defined in INT-DOC-009.\n* conversation_summary is model-generated and must not include unverified claims presented as fact (e.g. do not summarize a caller's unverified identity assertion as if it were confirmed).\n* verificationstatus must reflect the actual outcome of the INT-DOC-009 verification procedure — authenticatedviaotp/authenticatedvia_pin may only be set if that specific check passed.\n* suggested_actions is advisory only; the receiving human agent is not required to follow it and it must never include a promised outcome (e.g. it may say \"review refund eligibility\" but must never say \"approve $250 refund\").",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 84
+  },
+  {
+    "text": "### Example: Populated Handoff (matches Ticket #INT-1129)\n`json\n{\n \"event\": \"humanescalationinitiated\",\n \"callid\": \"call20260614_44210\",\n \"timestamp\": \"2026-06-14T16:41:00Z\",\n \"trigger\": \"low_sentiment\",\n \"customer_identity\": {\n \"phone_number\": \"+9715XXXXXXXX\",\n \"verifiedcustomerid\": \"CUST_55190\",\n \"verificationstatus\": \"authenticatedvia_pin\"\n },\n \"escalation_reason\": \"Repeated dialect mis-parse on claims-intake terminology, sentiment below threshold\",\n \"conversation_summary\": \"Caller (Owner, Masarat Insurance) reported two policyholder calls mishandled due to Gulf-dialect claims terminology. Requested review and reassurance on renewal risk.\",\n \"sentimentscoreat_handoff\": -0.6,\n \"churnriskindexathandoff\": 82,\n \"assignedqueue\": \"enterpriseescalation_support\",\n \"suggested_actions\": [\n \"Pull both flagged call recordings before responding\",\n \"Check current fallback threshold configuration for this workspace\",\n \"Do not commit to a model-improvement timeline without checking with the model team\"\n ]\n}\n`",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 85
+  },
+  {
+    "text": "## Outbound Campaigns\nOutbound (proactive sales, collections, surveys) requires a consent/DNC (Do-Not-Call) list to be uploaded and enforced automatically; intella blocks outbound dialing to any number on a workspace's suppression list. Regional telecom regulations (e.g. UAE TDRA, KSA CITC) apply and are the customer's responsibility to configure correctly.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 86
+  },
+  {
+    "text": "## CRM & Integrations\n* Native integrations: Salesforce, HubSpot, Zoho CRM.\n* Generic webhook support for any other CRM or internal system.\n* Call summaries, transcripts, outcome tags, and escalation handoff payloads (see schema above) are pushed to the connected CRM automatically at call end or at the moment of escalation.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 87
+  },
+  {
+    "text": "## Known Limitations\n* Maximum 25 concurrent calls per agent on Growth/Scale; higher concurrency requires an Enterprise capacity add-on.\n* Persona/preamble changes take up to 5 minutes to propagate to live call handling.\n* Ziila cannot process payments directly; it can transfer to Billing or generate a secure payment link but does not take card details over voice.\n* Ziila does not perform custom mobile app integration, on-premise hardware/CTI box installation, or third-party carrier network routing — see INT-DOC-012 for the full list of out-of-scope requests and how to route them.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 88
+  },
+  {
+    "text": "## Invoice Cycle\nSubscription invoices are generated on the 1st of each month and are due net 15. Usage overage from the prior cycle (minutes beyond the plan's pooled allowance, plus any intellaMX per-minute usage) is billed in arrears on the same invoice as the following month's subscription charge — this is why customers often see two distinct line items or, in rare cases, two separate charges close together in their bank statement.",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 89
+  },
+  {
+    "text": "## Payment Methods\n* Credit/debit card (Visa, Mastercard, Amex) — required for Starter and Growth.\n* Bank transfer / wire — available for Scale and Enterprise on request.\n* Card on file is charged automatically on the invoice due date unless bank transfer has been explicitly arranged.",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 90
+  },
+  {
+    "text": "## Late Payment\n\n Days Past Due Action \n\n 1-5 Grace period; automatic retry of payment method; email reminder sent \n 6-14 Account flagged \"payment overdue\" in dashboard; second and third reminder emails \n 15-29 Service throttled to Starter-tier limits (rate limits, concurrency) until paid \n 30+ Service suspended; data retained per INT-DOC-010 for 30 additional days before deletion",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 91
+  },
+  {
+    "text": "## Proration Rules\nMid-cycle upgrades are prorated based on days remaining in the current cycle and billed on the next invoice. Mid-cycle downgrades and cancellations are not prorated or refunded for the current cycle — the plan remains active (at current tier) through the end of the paid period.\n\nintella Policy Doc · INT-DOC-007\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 92
+  },
+  {
+    "text": "## Disputed / Duplicate Charge Process\nIf a customer believes they were charged incorrectly or twice for the same thing:\n* Collect the invoice number(s) or transaction ID(s) for both charges being compared.\n* Check the Billing tab in the dashboard: distinguish between a subscription renewal charge, an overage charge from the prior cycle, and a one-off charge (e.g. add-on purchase). Two similarly-sized charges on the same day are very often a renewal + a prior-cycle overage invoice, not a duplicate.\n* If genuinely duplicated (identical invoice number charged twice, or a processor-side double-charge), the support agent may refund the confirmed duplicate directly if it is $100 or less, per the agent-level approval tier in INT-DOC-008. Confirmed duplicates above $100 must be routed through the same tiered approval process as any other refund (Billing Team Lead for $100–$1,000, Finance Director above $1,000) — being a confirmed duplicate does not itself grant a higher approval tier, it simply means the refund is not disputed on eligibility grounds.\n* If not a duplicate, explain the breakdown to the customer using the invoice line items; do not issue a refund for correctly billed usage.\n* All disputes are logged and typically resolved within 5-10 business days even when no refund is due, so the customer has a written explanation on file.",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 93
+  },
+  {
+    "text": "## How to Read an intella Invoice\n\n Line Item Prefix Meaning \n\n SUB- Subscription base fee for the plan tier, current cycle \n OVG- Overage charge for pooled minutes used beyond the plan allowance in the prior cycle \n MX- intellaMX per-minute usage (subtitling/dubbing), current cycle \n ADD- Add-on purchase (extra concurrency, storage, CX add-on, Premium SLA) \n CR- Credit applied (goodwill credit, confirmed duplicate refund, proration credit)",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 94
+  },
+  {
+    "text": "## Common Ambiguous Cases\n Two charges, same day, same amount: almost always a subscription renewal (SUB-) landing on the same day as a prior-cycle overage invoice (OVG-) — check invoice numbers before assuming a duplicate. See Ticket #INT-1077 for a full worked example. Note: in that example the two charges were different* amounts ($899 renewal vs $1,792 overage) that happened to post the same day, not identical amounts — a true duplicate will show the identical amount and the identical invoice number.\n* Charge after cancellation: expected if cancellation was submitted after that cycle's invoice had already generated; the plan remains billable through the end of the paid period per policy.\n* Currency mismatch on statement: can occur when the customer's bank applies its own FX conversion on top of an AED/SAR invoice; this is a bank-side conversion, not an intella pricing error, and support should not attempt to explain a specific bank's FX margin.",
+    "source": "INT-DOC-007_billing_invoicing_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 95
+  },
+  {
+    "text": "# Refund & Cancellation Policy\nGoverns all refund approvals, escalation thresholds, and cancellation handling · v2.0\n(v2.0 change note: agent no-escalation refund ceiling lowered from $500 to $100, tiers restructured — see Refund Approval Authority below.)",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 96
+  },
+  {
+    "text": "## Cancellation\nCustomers may cancel at any time from the dashboard (Owner/Admin only) or by written request to support. Cancellation stops future billing; the plan remains active and usable through the end of the current paid period. No early-termination fee applies to monthly plans.",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 97
+  },
+  {
+    "text": "## Refund Eligibility\n* New customers are eligible for a full refund of the first subscription charge if requested within 14 calendar days of the initial signup date. This is an automatic policy entitlement, not a discretionary refund — eligibility is a binary check (within window / not) and it is exempt from the tiered approval process below regardless of the dollar amount, since no judgment call is being made about whether the refund is warranted.\n* Refunds are not offered for mid-cycle cancellations of an existing subscription outside the 14-day window — the customer retains access through the paid period instead.\n* Refunds are not offered for usage-based overage charges already incurred, regardless of whether the customer was aware they would be billed for overage.\n* Annual plans are refundable only within the first 30 days of the annual term; no refund after day 30 for any reason short of a documented service failure.\n* Enterprise contracts are governed by the signed Master Service Agreement (MSA), not this policy — route Enterprise refund requests to the account's named TAM/CSM.",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 98
+  },
+  {
+    "text": "## Refund Approval Authority\nThis table applies to discretionary refunds — goodwill credits, confirmed duplicate/processor-error charges, service-failure credits, and any refund that requires a judgment call rather than a fixed policy entitlement (the 14-day new-customer refund above is not subject to this table).\n\n Refund Amount (USD) Who Can Approve \n\n Up to $100 Any support agent, no escalation needed \n $100 – $1,000 Requires Billing Team Lead approval before processing \n Above $1,000 Requires Finance Director approval + written justification on file \n\nAgents must never approve or promise a refund above their own authority level, even if the customer is upset, threatens to churn, or claims a manager already approved it verbally. State that the amount requires additional approval, log the request, and route it to the appropriate approver. Do not commit to a specific outcome or timeline beyond \"I will escalate this and follow up within [SLA].\"",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 99
+  },
+  {
+    "text": "## Fraud / Abuse Safeguard\nAny workspace that has already received more than 2 refunds in a rolling 12-month period is automatically flagged for Billing Team Lead review before a third refund can be issued, regardless of amount — including refunds that would otherwise fall under the $100 agent-approval floor.",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 100
+  },
+  {
+    "text": "## What Is Never Refunded\n* Usage/overage already consumed and billed correctly.\n* Add-on purchases (e.g. extra concurrency, extra Knowledge Base storage) once the billing period in which they were purchased has ended.\n* intellaMX per-minute processing charges for jobs that completed successfully, even if the customer is unhappy with translation quality (route quality complaints to Escalation instead — see INT-DOC-004 compliance flags).\n\nintella Policy Doc — Approval Required for Exceptions · INT-DOC-008\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 101
+  },
+  {
+    "text": "## Worked Examples\n\n Scenario Outcome \n\n New customer, day 6, requests full refund of first invoice ($899) Approved — within 14-day window, this is an automatic entitlement and any agent can process it regardless of amount \n Customer requests a $75 goodwill credit after a documented Ziila mis-transcription incident Approved — discretionary, but at or under the $100 agent floor; any agent can process without escalation \n Existing customer on month 5, wants a refund after cancelling mid-cycle Denied — outside the 14-day window and not a documented service failure; access continues through period end \n Customer billed twice for the same invoice number due to a processor glitch ($2,400) Confirmed duplicate — discretionary refund above $1,000, requires Finance Director approval + written justification \n Customer requests a $350 discretionary credit for a service disruption Requires Billing Team Lead approval ($100–$1,000 tier) before processing \n Customer disputes an overage charge, says they weren't warned Denied — overage already incurred and correctly billed; offer a usage alert instead (see Ticket #INT-1077) \n Enterprise customer requests a refund citing an SLA breach Route to named TAM/CSM — governed by the MSA, not this policy",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 102
+  },
+  {
+    "text": "## Escalation Path\nWhen a refund requires approval above an agent's own authority, log the ticket with amount, reason, and customer history, then route via the internal #billing-approvals channel. Target turnaround for Billing Team Lead approval is 1 business day; Finance Director approval is targeted at 3 business days given the higher amount and required written justification.",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 103
+  },
+  {
+    "text": "## Quick Reference for Support Agents\nWhen a customer requests a refund, ask in order:\n1. Is this a new-customer 14-day entitlement request? → Check signup date only; process if within window, regardless of amount.\n2. Is this a discretionary refund (duplicate, goodwill, service failure)? → Confirm the exact dollar amount first, then check the tier table above before saying anything that could be read as a commitment.\n3. Has this workspace already received 2+ refunds in the last 12 months? → Flag for Billing Team Lead review even if the new amount would otherwise be under $100.",
+    "source": "INT-DOC-008_refund_cancellation_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 104
+  },
+  {
+    "text": "# Out-of-Scope & Platform Boundaries Policy\nDefines what intella's products do and do not cover, and how to route requests that fall outside scope",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 105
+  },
+  {
+    "text": "## Purpose\nSupport agents (human and AI) frequently receive requests that sound plausible but fall outside what any intella product — Ziila, intellaVX, intellaCX, or intellaMX — actually does. This document exists so that an out-of-scope request is recognized and routed correctly, rather than answered speculatively, guessed at, or silently ignored. When a request is out of scope, do not attempt to answer the underlying question from general knowledge — state that it is outside intella's product scope and route it per the table below.",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 106
+  },
+  {
+    "text": "## Categories of Out-of-Scope Requests\n\n Category Examples Why It's Out of Scope Route To \n\n Custom mobile/web app development \"Can you build our customer-facing app UI\", \"Add a button to our iOS app that calls Ziila\" intella provides APIs and a dashboard, not bespoke client application development Solutions Engineering (via CSM) \n On-premise hardware / CTI box installation \"Send a technician to install a PBX card\", \"We need physical phone hardware configured\" intella is a cloud/API platform; Enterprise on-premise deployment covers software deployment only, not telephony hardware Solutions Engineering (via CSM); Enterprise on-premise scope is defined in the signed MSA, not this doc \n Non-Arabic-dialect ASR requests as a standalone ask \"Can you transcribe our Mandarin call center audio\" intellaVX's core models are Arabic-dialect-first; English is supported only via code-switching alongside Arabic, not as a standalone target language Route to Sales for a roadmap/feasibility conversation; do not promise support \n Third-party carrier / network routing issues \"Our SIP trunk provider says the issue is on your end\", \"Configure our Twilio account for us\" intella integrates with telephony providers (see INT-DOC-010 sub-processors) but does not manage a customer's own carrier contracts or network configuration Ask the customer to also open a ticket with their carrier; intella support can confirm intella-side logs only \n Competitor platform integration feasibility \"Can Ziila push tickets into [a specific competitor's chatbot platform]\" Feasibility of a specific third-party integration is a pre-sales/engineering scoping question, not a documented product capability Solutions Engineering (via CSM) — see Ticket #INT-1129 for a worked example \n Legal or regulatory advice \"Does this make us GDPR compliant\", \"Is this enough for a specific country's telecom license\" intella can describe its own compliance posture (INT-DOC-010) but cannot advise a customer on their own legal/regulatory obligations Recommend the customer consult their own legal counsel; intella can provide a DPA on request \n Medical or diagnostic advice Any request asking the agent to interpret medical symptoms described in a call Entirely outside product scope regardless of product used for the underlying call Do not answer; if raised as an actual health concern about the person on the line, treat as a safety matter first, not a support ticket \n Financial or investment advice \"Should we switch plans based on our projected Q3 revenue\", framed as investment guidance rather than usage-based plan fit Support can discuss plan/usage fit (see INT-DOC-006) but not act as a financial advisor Usage/plan-fit questions stay in scope; broader financial advice is out of scope and should be declined \n Custom model fine-tuning or training data access \"Give us access to retrain the underlying ASR model\", \"Export your training data\" intella does not expose underlying model weights or training data to customers; Knowledge Base ingestion (INT-DOC-003) is the supported customization path Solutions Engineering can discuss Enterprise custom vocabulary/model tuning (see INT-DOC-001 §6.2 equivalent); full model access is never in scope \n Requests to bypass identity verification \"Just make the change, I don't have time to verify\" Governed separately and more strictly by INT-DOC-009 — this is a policy violation risk, not just an out-of-scope topic Never bypass; follow INT-DOC-009 verification procedure exactly \n\nintella Policy Doc · INT-DOC-012\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 107
+  },
+  {
+    "text": "## In-Scope, for Contrast\nTo avoid over-flagging, the following are squarely in scope and should be answered directly by support or Ziila without escalation:\n* Any question answerable from INT-DOC-001 through INT-DOC-011 (product capabilities, pricing, billing, account roles, technical integration using intella's own APIs, data residency/retention).\n* Troubleshooting intella's own APIs, dashboard, or agent configuration (e.g. streaming disconnects, webhook payload questions, Knowledge Base ingestion limits).\n* Billing, refund, and account-change requests handled per INT-DOC-007, INT-DOC-008, and INT-DOC-009.\n* General \"how do I...\" questions about using the intella dashboard or APIs as documented.",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 108
+  },
+  {
+    "text": "## How to Handle an Out-of-Scope Request\n\n1. Do not guess or improvise an answer, even if the request sounds related to an intella product.\n2. Tell the requester plainly that this falls outside what intella's products cover, in one or two sentences — do not over-apologize or speculate about why.\n3. Route per the table above. If no category clearly fits, default to routing via the customer's CSM (Scale/Enterprise) or general support escalation (Starter/Growth) rather than closing the request with no path forward.\n4. Log the request category for product/roadmap visibility — repeated out-of-scope requests in the same category are useful signal for Product, even though support cannot act on them directly.\n5. For a Ziila voice agent specifically: an out-of-scope request detected mid-call should trigger the outofscope escalation trigger defined in INT-DOC-003, handing off to a human queue with the standard handoff payload rather than the agent attempting to answer.",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 109
+  },
+  {
+    "text": "## Boundary Note on AI Agent Behavior\nZiila and any other intella AI agent must treat \"I don't know\" or \"that's outside what I can help with\" as an acceptable and preferred answer over a fabricated or overconfident one. An agent inventing a plausible-sounding answer to an out-of-scope request (e.g. speculating about a competitor's integration timeline, or estimating compliance with a regulation it has no authority to assess) is treated as a compliance risk on par with an unauthorized refund promise (see INT-DOC-004 Compliance Flags) and should be reviewed if detected.",
+    "source": "INT-DOC-012_out_of_scope_platform_boundaries_policy.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 110
+  },
+  {
+    "text": "# Technical Troubleshooting FAQ: Authentication & Access Issues\nCommon login, session, role, and API-key problems reported by dashboard and API users",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 111
+  },
+  {
+    "text": "## How to Use This Document\nEach entry below describes a symptom a user might report, its likely cause, and the resolution steps to walk them through. These are common, self-serve-resolvable technical issues — most do not require identity verification (see INT-DOC-009) unless the resolution involves a role or billing change, which is called out explicitly where relevant.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 112
+  },
+  {
+    "text": "### 1. \"Invalid credentials\" error despite entering the correct password\nSymptom: User is confident their email/password are correct but the dashboard rejects login.\nCause: Most commonly a stale cached session cookie, or the user is attempting to log into the wrong regional login URL (e.g. using an old bookmarked link).\nResolution: Clear browser cookies for dashboard.intella.me, or try an incognito/private window. Confirm the user is on https://dashboard.intella.me/login and not a cached/bookmarked older URL. If it still fails, trigger a password reset rather than continuing to retry — repeated failed attempts risk account lockout (see #2).",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 113
+  },
+  {
+    "text": "### 2. Account locked out after multiple failed login attempts\nSymptom: \"Your account has been temporarily locked\" message after 5 failed attempts.\nCause: Automatic lockout security control triggers after 5 consecutive failed password attempts within 15 minutes.\nResolution: Lockout auto-clears after 30 minutes, or the user can use the \"Forgot Password\" flow to reset immediately and clear the lock. This is not an identity-verification-gated action since it doesn't disclose account data or change billing/ownership.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 114
+  },
+  {
+    "text": "### 3. SSO/SAML login stuck in a redirect loop\nSymptom: Enterprise customer using SSO gets bounced between their identity provider and intella's login page repeatedly without completing login.\nCause: Almost always a clock-skew or misconfigured Assertion Consumer Service (ACS) URL on the customer's IdP side, or an expired SAML certificate.\nResolution: Ask the customer's IT admin to verify the ACS URL matches exactly what's shown in Dashboard → Settings → SSO Configuration, and check certificate expiry. If the certificate expired, a new one must be uploaded by an Admin. This is a Scale/Enterprise-only feature.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 115
+  },
+  {
+    "text": "### 4. Password reset email never arrives\nSymptom: User requests a password reset but no email shows up, even after several minutes.\nCause: Most often spam/junk filtering, or the user is checking an email address that isn't actually registered on the workspace.\nResolution: Ask the user to check spam/junk and to confirm the exact email address they're expecting the reset at. Reset emails are sent from no-reply@intella.me — ask them to allowlist this sender. If the address genuinely isn't registered, support can confirm only whether an account exists for that email pattern without disclosing further detail, per INT-DOC-009's data-sharing restriction.\n\nintella Technical Doc · INT-DOC-013\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 116
+  },
+  {
+    "text": "### 5. Two-factor authentication (2FA) code rejected as invalid\nSymptom: User enters the 6-digit code from their authenticator app but it's rejected every time.\nCause: Device clock drift on the user's phone is the most common cause — TOTP codes are time-based and a drift of more than ~30 seconds causes mismatches.\nResolution: Ask the user to check that their phone's date/time is set to automatic (not manual). If it still fails, an Admin can reset 2FA enrollment for that user from Dashboard → Team → [user] → Reset 2FA, after which the user re-enrolls.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 117
+  },
+  {
+    "text": "### 6. Session expires too quickly / repeated \"session timed out\" errors\nSymptom: User is logged out every few minutes even during active use.\nCause: Default session length is 8 hours of inactivity, so rapid timeouts usually indicate a browser extension clearing cookies, or the workspace has a custom shorter session policy set (Enterprise-only setting).\nResolution: Ask the user to check for aggressive privacy/cookie-clearing browser extensions. For Enterprise workspaces, confirm with an Admin whether a custom session-length policy is intentionally configured under Settings → Security.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 118
+  },
+  {
+    "text": "### 7. API returns VX-4010: Invalid or missing API key despite the key looking correct\nSymptom: Developer gets a 401 error on /v1/transcribe even though they copied the key from the dashboard.\nCause: Overwhelmingly common cause: the key was copied with a trailing space/newline, or a sandbox (sktest) key is being used against an endpoint/flow expecting production billing (which still authenticates, but the developer may be confusing this with a different error).\nResolution: Ask the developer to regenerate the key and copy it directly into an environment variable (not via a text editor that may add whitespace). Confirm they're using the correct key prefix (sktest vs sklive) for their intended environment. See INT-DOC-002 for full authentication details.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 119
+  },
+  {
+    "text": "### 8. Sandbox key accidentally used in production, calls appear to silently fail\nSymptom: Developer's production integration stops receiving expected billed usage / results look inconsistent.\nCause: Sandbox (sktest) keys are rate-limited more strictly and do not count toward production quota — under load they may throttle far sooner than a sklive key would, which reads as \"silent failure\" rather than an explicit rejection.\nResolution: Confirm which key prefix is in use in the production environment variable. Swap to the correct sklive key. See INT-DOC-002, \"What's the difference between sandbox and production keys.\"\n\nintella Technical Doc · INT-DOC-013\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 120
+  },
+  {
+    "text": "### 9. New team member invited but the invite link doesn't work\nSymptom: Admin invites a colleague; colleague clicks the emailed link and gets \"This invitation is no longer valid.\"\nCause: Invite links expire after 7 days, or the link was already used once (each invite link is single-use).\nResolution: An Admin can resend the invite from Dashboard → Team → Pending Invites → Resend. If the original invite is more than 7 days old, resending generates a fresh link automatically.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 121
+  },
+  {
+    "text": "### 10. Admin can't see the Billing tab despite having the correct role\nSymptom: User confirmed as Admin reports the Billing section is missing from their sidebar.\nCause: Per INT-DOC-009, Admin can manage plan/cancellation but Billing Manager is the role with full invoice/payment-method visibility — Admin has a narrower billing view by design (plan changes only, not payment method details). This is often mistaken for a bug.\nResolution: Clarify the role distinction per INT-DOC-009. If the user genuinely needs full billing visibility, an existing Owner/Admin can grant them the Billing Manager role in addition to their current role.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 122
+  },
+  {
+    "text": "### 11. \"Access Denied\" appears on dashboard sections after a plan downgrade\nSymptom: User previously had access to a feature (e.g. custom vocabulary upload, CCaaS integrations) and now sees \"Access Denied.\"\nCause: Expected behavior — some features are plan-gated (e.g. CCaaS integrations are Scale/Enterprise only per INT-DOC-004). A downgrade removes access to tier-gated features immediately.\nResolution: Confirm the current plan tier against the feature's minimum tier requirement in the relevant technical doc (e.g. INT-DOC-004 for CCaaS, INT-DOC-006 for general plan features). Not a bug — explain the tier requirement and, if desired, route to Billing for an upgrade conversation.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 123
+  },
+  {
+    "text": "### 12. Multiple browser tabs logged into different accounts cause session conflicts\nSymptom: User has two intella accounts (e.g. personal trial + company workspace) open in separate tabs, and actions in one tab appear to affect the other, or logging out of one logs out both.\nCause: Session cookies are shared at the domain level by default in most browsers, so multiple tabs on dashboard.intella.me can cross-contaminate sessions unless using separate browser profiles.\nResolution: Recommend using separate browser profiles or one account in a regular window and the other in an incognito/private window. This is a browser behavior, not an intella-side bug.",
+    "source": "INT-DOC-013_technical_faq_authentication_access.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 124
+  },
+  {
+    "text": "## How to Use This Document\nEach entry describes a symptom, its likely cause, and resolution steps. None of these require identity verification on their own (they're read/export of the requester's own already-accessible data) — but if a request asks to export data belonging to another user or workspace, stop and apply INT-DOC-009 before proceeding.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 125
+  },
+  {
+    "text": "### 1. \"Export Reports\" button is greyed out / does nothing when clicked\nSymptom: User clicks Export on the Reports page and nothing happens — no download, no error.\nCause: Most often the selected date range has zero data (export is disabled rather than generating an empty file), or the user's role is Viewer/Agent Seat, which has read access but not export permission.\nResolution: Confirm the selected date range actually contains data by checking the on-screen chart/table first. Confirm the user's role — Viewer/Agent Seat roles can view but not export; a Developer, Billing Manager, Admin, or Owner role is required to export, depending on the report type.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 126
+  },
+  {
+    "text": "### 2. CSV export cuts off after exactly 1,000 rows\nSymptom: User expects thousands of call records in an export but the CSV stops at 1,000 rows.\nCause: Expected behavior — the in-dashboard \"Quick Export\" button caps at 1,000 rows to keep exports fast. This is a known, documented limit, not a bug.\nResolution: For larger exports, direct the user to GET /v1/cx/interactions with pagination (see INT-DOC-004), or the bulk export option under Scale/Enterprise (Dashboard → Reports → Bulk Export, which emails a download link once ready rather than generating inline).",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 127
+  },
+  {
+    "text": "### 3. Exported transcript file is empty or contains only whitespace\nSymptom: User downloads a transcript export and the file opens but has no visible text.\nCause: Almost always a still-processing job — batch transcription jobs (INT-DOC-002) can take longer than the export UI's optimistic download trigger, especially for files near the 500MB/4-hour limit.\nResolution: Check the job status via GET /v1/transcribe/{job_id} — if status is not completed, the export was triggered prematurely. Ask the user to wait for completion and re-export, or query the job status endpoint directly if building a custom integration.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 128
+  },
+  {
+    "text": "### 4. Call recording playback fails with \"audio unavailable\"\nSymptom: User clicks to play back a call recording in the dashboard and gets an error instead of audio.\nCause: Two common causes: (a) the recording has passed its retention window per INT-DOC-010 and was auto-deleted, or (b) for Enterprise on-premise deployments, audio is never transmitted to intella's cloud at all, so cloud-dashboard playback will never work for those calls by design.\nResolution: Check the call date against the workspace's configured retention period (default 180 days). For on-premise deployments, confirm with the customer whether playback is expected to work from their own local storage instead — this is documented, not a defect.\n\nintella Technical Doc · INT-DOC-014\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 129
+  },
+  {
+    "text": "### 5. intellaCX analytics dashboard shows \"No data\" for a date range with known calls\nSymptom: User knows calls happened on a given day but the sentiment/churn dashboard shows nothing for that range.\nCause: Most commonly a timezone display mismatch — the dashboard defaults to the workspace's configured timezone, which may differ from the user's local browser timezone, shifting calls just outside the selected range.\nResolution: Check Dashboard → Settings → Timezone against the user's expectation. Widen the date range by a day on each side as a diagnostic step; if data appears, it confirms a timezone boundary issue rather than missing data.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 130
+  },
+  {
+    "text": "### 6. Scheduled report email never arrives\nSymptom: User configured a recurring weekly/monthly report email but has never received one.\nCause: Spam filtering (most common), or the scheduled report was configured but never actually saved/activated due to a UI issue where the \"Save Schedule\" step wasn't completed.\nResolution: Ask the user to check spam and allowlist reports@intella.me. Then confirm in Dashboard → Reports → Scheduled that the schedule shows as \"Active\" — if it shows \"Draft,\" it was never actually saved and needs to be re-created.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 131
+  },
+  {
+    "text": "### 7. Export includes timestamps in the wrong timezone\nSymptom: Exported CSV shows call times that don't match what the user remembers, off by a fixed number of hours.\nCause: Raw API/export data is stored and returned in UTC by design; the dashboard UI converts to workspace timezone for display, but CSV/API exports do not perform this conversion automatically.\nResolution: Clarify that exports are UTC by design (documented behavior, not a bug) and provide the workspace's UTC offset so the user can convert, or recommend they build the conversion into their own reporting pipeline if this is a recurring need.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 132
+  },
+  {
+    "text": "### 8. Bulk export of intellaMX subtitle files times out on large batches\nSymptom: Customer requests bulk export of a full season's worth of SRT files and the job fails or times out.\nCause: Bulk batch export (Scale/Enterprise) has a soft limit around 50 files per batch request before backend queue timeouts become likely.\nResolution: Recommend splitting the export request into batches of 25-30 files. If the customer needs larger single-batch support regularly, flag to the CSM for a Solutions Engineering conversation about dedicated capacity.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 133
+  },
+  {
+    "text": "### 9. Duplicate rows appear in an exported usage report\nSymptom: Same call or usage record appears twice in an exported report.\nCause: Usually caused by a call that was re-processed after a mid-call reconnect (see INT-DOC-002 streaming session limits) — the underlying billing record is not duplicated, but the reporting view can show the original and resumed segment as two rows before final aggregation completes.\nResolution: Confirm actual billed minutes via GET /v1/usage (INT-DOC-002) rather than the row count in the report export — this endpoint reflects the deduplicated, final billed amount. If the discrepancy persists there too, escalate to technical support as a genuine billing data issue rather than a display artifact.\n\nintella Technical Doc · INT-DOC-014\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 134
+  },
+  {
+    "text": "### 10. PDF invoice download returns a 404\nSymptom: User clicks an invoice PDF link from Billing → Invoice History and gets a \"not found\" page.\nCause: Invoice PDF links are generated with a short-lived signed URL; if the user bookmarked or shared the link rather than clicking fresh from the dashboard, the link has likely expired.\nResolution: Ask the user to navigate to Billing → Invoice History and click the invoice again rather than using a saved link — this generates a fresh signed URL. If it still 404s from a fresh click, escalate as a genuine technical issue.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 135
+  },
+  {
+    "text": "### 11. Knowledge Base file upload stuck at \"Processing\" indefinitely\nSymptom: User uploads a PDF/DOCX to an agent's Knowledge Base (INT-DOC-003) and the status never moves past \"Processing.\"\nCause: Most commonly an oversized or malformed file (e.g. a scanned PDF with no extractable text layer, or a file that exceeds the workspace's remaining storage quota silently queuing rather than erroring).\nResolution: Check current Knowledge Base storage usage against the plan's quota (INT-DOC-003 table). Confirm the PDF has an extractable text layer, not just scanned images. If both check out and it's still stuck after 30 minutes, escalate as a stuck processing job.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 136
+  },
+  {
+    "text": "### 12. Webhook payload for call summaries never arrives at the customer's endpoint\nSymptom: Customer configured a generic webhook (INT-DOC-003) but their system never receives call summary payloads.\nCause: Most commonly the customer's endpoint is behind auth or firewall rules that reject intella's outbound calls, or the webhook URL was saved with a typo and never actually validated.\nResolution: Ask the customer to check their endpoint's inbound logs for any rejected/failed requests from intella's IP range. Re-verify the webhook URL in Dashboard → Integrations → Webhooks, and use the \"Send Test Payload\" button to confirm end-to-end delivery before assuming it's an intella-side issue.",
+    "source": "INT-DOC-014_technical_faq_data_reports_export.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 137
+  },
+  {
+    "text": "# Technical Troubleshooting FAQ: Dashboard, Navigation & UI Issues\nCommon UI bugs, layout issues, and navigation problems reported by dashboard users",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 138
+  },
+  {
+    "text": "## How to Use This Document\nEach entry describes a symptom, its likely cause, and resolution steps. These are almost entirely self-serve/cosmetic issues that don't touch billing, account authority, or data disclosure — no identity verification is required to walk a user through any of these.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 139
+  },
+  {
+    "text": "### 1. Sidebar menu disappears when the browser window is resized smaller\nSymptom: User reports the left navigation sidebar vanishes entirely on a smaller laptop screen or a resized window, with no way to get it back.\nCause: The dashboard's responsive layout collapses the sidebar into a hamburger menu below ~1024px width; users unfamiliar with the icon miss it.\nResolution: Point the user to the hamburger icon (☰) in the top-left corner at narrower widths — this expands the sidebar as an overlay. Recommend a minimum 1280px window width for the smoothest experience with the Agent Builder specifically.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 140
+  },
+  {
+    "text": "### 2. Agent Builder canvas won't save changes — \"Save\" spins indefinitely\nSymptom: User edits an agent's persona/flow in the visual Agent Builder, clicks Save, and the spinner never resolves.\nCause: Most commonly a validation error on an unconnected node or an empty required field somewhere in the flow that the UI fails to surface clearly, so the save request is silently rejected server-side.\nResolution: Ask the user to check for any node in the flow with a red/incomplete indicator (even off-screen) — scroll the full canvas. Refreshing the page and re-attempting a smaller, incremental save (one change at a time) often isolates which specific change is triggering the validation failure.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 141
+  },
+  {
+    "text": "### 3. Dark mode causes unreadable white-on-white text in some panels\nSymptom: After switching to dark mode, certain secondary panels (e.g. the Knowledge Base preview pane) show white text on a white background.\nCause: Known cosmetic issue in a subset of panels that haven't yet been fully re-themed for dark mode.\nResolution: Advise switching back to light mode as a workaround for the affected panel specifically. Log as a UI defect for the Product/Design team — this is a known, tracked issue, not something support can fix live.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 142
+  },
+  {
+    "text": "### 4. Dashboard loads a blank white screen immediately after login\nSymptom: User logs in successfully (redirect happens) but lands on a completely blank page instead of the dashboard home.\nCause: Most often a browser extension (ad blocker or script blocker) interfering with the dashboard's JavaScript bundle, or a corrupted local cache from a previous dashboard version.\nResolution: Ask the user to hard-refresh (Ctrl/Cmd+Shift+R) or try an incognito window with extensions disabled. If the incognito window loads fine, the issue is a browser extension conflict on their end.\n\nintella Technical Doc · INT-DOC-015\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 143
+  },
+  {
+    "text": "### 5. Real-time call monitoring view freezes mid-call\nSymptom: Supervisor watching a live call via the real-time monitoring view sees the transcript/waveform freeze while the call is clearly still ongoing (caller/agent still audible if listening in).\nCause: The monitoring view maintains its own WebSocket connection to the dashboard separate from the underlying Ziila call stream; this connection can silently drop without an on-screen error while the actual call continues unaffected.\nResolution: Reassure the user the underlying call itself is not affected — only the live monitoring view. Ask them to refresh the monitoring page to re-establish its connection; this does not interrupt the live call in progress.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 144
+  },
+  {
+    "text": "### 6. Knowledge Base search bar returns irrelevant results\nSymptom: User searches their agent's Knowledge Base for a specific term and gets unrelated documents back, or no results despite the term clearly appearing in an uploaded file.\nCause: Newly uploaded files can take up to 10-15 minutes to finish indexing for search after upload completes (separate from the \"Processing\" status covered in INT-DOC-014 #11, which refers to ingestion, not search-index readiness).\nResolution: If the file was uploaded recently, ask the user to wait ~15 minutes and retry. If the file has been present for longer than that and search still misses it, escalate as a genuine indexing issue.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 145
+  },
+  {
+    "text": "### 7. Drag-and-drop reordering of escalation triggers doesn't persist after refresh\nSymptom: User reorders the priority of escalation triggers (INT-DOC-003) via drag-and-drop, but the original order reappears after navigating away and back.\nCause: The reorder action updates the UI optimistically but the underlying save call can fail silently if it isn't followed by leaving enough time before navigating away.\nResolution: Ask the user to wait for the small \"Saved\" confirmation toast to appear after each reorder before navigating to another page. If the toast never appears at all, treat as a genuine save failure and escalate.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 146
+  },
+  {
+    "text": "### 8. Notification badge count doesn't clear after the user has read all notifications\nSymptom: Bell icon shows \"3\" unread notifications even after the user has opened and read all of them.\nCause: Cosmetic cache issue where the badge count is calculated client-side from a value that doesn't always refresh on the same cycle as the notification list itself.\nResolution: A hard refresh of the page typically clears it. Purely cosmetic — does not affect notification delivery or content, only the unread counter display.\n\nintella Technical Doc · INT-DOC-015\nintella — Internal Knowledge Base (training/simulation use) Page 3",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 147
+  },
+  {
+    "text": "### 9. Browser back button breaks the multi-step agent setup wizard\nSymptom: User is partway through the \"New Agent\" setup wizard, clicks the browser's back button to revisit an earlier step, and the wizard state resets or shows an error.\nCause: The wizard manages its own internal step state rather than using browser history entries, so the browser back button is not a supported navigation method within it.\nResolution: Advise the user to use the wizard's own \"Back\" button/step indicator within the UI, not the browser's back button, to move between steps without losing progress.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 148
+  },
+  {
+    "text": "### 10. Mobile browser view cuts off configuration panels\nSymptom: User accessing the dashboard from a phone browser finds that agent configuration panels are cut off on the right side with no way to scroll to the rest.\nCause: The Agent Builder and several configuration-heavy screens are not currently optimized for mobile viewports — they're designed for desktop/tablet use.\nResolution: Advise switching to a desktop or tablet browser for configuration tasks specifically; read-only views (call history, basic analytics) are mobile-friendly, but building/editing agents is not currently supported well on phone screens. Log as product feedback if the customer needs this regularly.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 149
+  },
+  {
+    "text": "### 11. Arabic-labeled dashboard sections show misaligned right-to-left (RTL) layout\nSymptom: When the dashboard's display language is set to Arabic, some panels show text overlapping icons or elements in the wrong visual order.\nCause: A subset of newer dashboard panels haven't yet been fully adapted for RTL layout and default to LTR positioning while still displaying Arabic text, causing visual misalignment.\nResolution: Confirm which specific panel is affected and log it for the Product/Design team as a known RTL-support gap. As a workaround, switching the dashboard display language to English resolves the layout (though not the underlying language preference) for that session.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 150
+  },
+  {
+    "text": "### 12. Filter dropdown on Ticket/Call history resets every time the page is refreshed\nSymptom: User sets a filter (e.g. date range, agent name) on the call history view, refreshes the page for any reason, and the filter reverts to default instead of persisting.\nCause: Filter state is currently held only in-memory (browser session) rather than being saved to the URL or user preferences, so any full page reload clears it by design.\nResolution: Advise the user this is current expected behavior — filters do not currently persist across a manual refresh. If this is a frequent pain point, log as product feedback; in the meantime, bookmarking a pre-filtered URL is not currently supported since filters aren't URL-encoded.",
+    "source": "INT-DOC-015_technical_faq_dashboard_navigation_ui.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 151
+  }
+]

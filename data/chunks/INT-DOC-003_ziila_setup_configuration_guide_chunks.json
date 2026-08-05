@@ -1,0 +1,72 @@
+[
+  {
+    "text": "## What Ziila Is\nZiila is intella's enterprise voice agent, built on intellaVX (speech-to-text) plus proprietary industry-specific SLMs for dialogue and text-to-speech. It handles inbound service calls as an \"intelligent IVR\", places proactive outbound sales/collections calls, and acts as a live co-pilot for human agents (real-time transcription + suggested responses).",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 79
+  },
+  {
+    "text": "## Creating an Agent\n* Dashboard → Agents → New Agent.\n* Set the persona/preamble (system instructions), greeting line, and default dialect (or auto-detect across supported dialects).\n* Attach a knowledge base (see below) so the agent can answer product/policy questions grounded in your documents rather than improvising.\n* Connect a phone number (purchase in-app or port an existing DID) and assign it to the agent.\n* Configure escalation triggers before going live (see below) — every production agent must have at least one escalation path to a human queue.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 80
+  },
+  {
+    "text": "## Knowledge Base Ingestion\nKnowledge items can be TEXT (50–5,000 characters), FILE (PDF, DOCX, TXT, HTML), or URL (auto-crawled, up to 100 URLs per item). Storage quota is shared across all agents on the workspace and scales with plan:\n\n Plan Knowledge Base Storage URLs per item \n\n Starter 5 MB 100 \n Growth 25 MB 100 \n Scale 100 MB 100 \n Enterprise 500 MB (expandable) 100",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 81
+  },
+  {
+    "text": "## Escalation Triggers\nAn active call is automatically routed to a human agent queue when any of the following occur:\n* Caller says an escalation keyword (\"agent\", \"human\", \"موظف\", \"مدير\").\n* Real-time sentiment score drops below -0.4 (on a -1 to 1 scale, powered by intellaCX).\n* Two consecutive failed intent-recognition attempts on the same turn.\n* The request falls under a category the agent's knowledge base is not configured to answer (e.g. legal advice, medical diagnosis, anything requiring identity verification beyond the configured flow).\n* The request falls outside intella's supported product scope entirely — see INT-DOC-012 (Out-of-Scope & Platform Boundaries Policy). Out-of-scope requests should route to a human queue or the appropriate internal team rather than being answered by the agent.\n\nPer-workspace escalation thresholds can be tightened temporarily (e.g. lowering the failed-intent count from 2 to 1) as a mitigation while a knowledge base or dialect gap is being fixed — see Ticket #INT-1129 for a worked example.\n\nintella Technical Doc · INT-DOC-003\nintella — Internal Knowledge Base (training/simulation use) Page 2",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 82
+  },
+  {
+    "text": "## Escalation Handoff Payload Schema\nWhen Ziila escalates a call, it sends a structured JSON payload to the SIP Trunk / CCaaS CTI middleware (and, where connected, into the customer's CRM per the integrations below). This schema is the canonical handoff format — human agent co-pilot tooling and intellaCX both expect this exact shape.\n\n`json\n{\n \"event\": \"humanescalationinitiated\",\n \"call_id\": \"string — unique call identifier\",\n \"timestamp\": \"string — ISO 8601 UTC\",\n \"trigger\": \"keyword lowsentiment lowconfidence outofscope authorityboundary verificationfailure\",\n \"customer_identity\": {\n \"phone_number\": \"string, E.164 format\",\n \"verifiedcustomerid\": \"string or null if unverified\",\n \"verificationstatus\": \"authenticatedviaotp authenticatedvia_pin unverified\"\n },\n \"escalation_reason\": \"string — one-line human-readable reason\",\n \"conversation_summary\": \"string — 2-4 sentence AI-generated summary of the interaction so far\",\n \"sentimentscoreat_handoff\": \"float, -1.0 to 1.0\",\n \"churnriskindexathandoff\": \"integer, 0-100, or null if not yet computed\",\n \"assigned_queue\": \"string — target human queue name\",\n \"suggested_actions\": [\"array of strings — optional next-step suggestions for the receiving human agent\"]\n}\n`",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 83
+  },
+  {
+    "text": "### Field Notes\n* trigger must be one of the enumerated values; it maps directly to the Escalation Triggers list above plus the authority/verification triggers defined in INT-DOC-009.\n* conversation_summary is model-generated and must not include unverified claims presented as fact (e.g. do not summarize a caller's unverified identity assertion as if it were confirmed).\n* verificationstatus must reflect the actual outcome of the INT-DOC-009 verification procedure — authenticatedviaotp/authenticatedvia_pin may only be set if that specific check passed.\n* suggested_actions is advisory only; the receiving human agent is not required to follow it and it must never include a promised outcome (e.g. it may say \"review refund eligibility\" but must never say \"approve $250 refund\").",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 84
+  },
+  {
+    "text": "### Example: Populated Handoff (matches Ticket #INT-1129)\n`json\n{\n \"event\": \"humanescalationinitiated\",\n \"callid\": \"call20260614_44210\",\n \"timestamp\": \"2026-06-14T16:41:00Z\",\n \"trigger\": \"low_sentiment\",\n \"customer_identity\": {\n \"phone_number\": \"+9715XXXXXXXX\",\n \"verifiedcustomerid\": \"CUST_55190\",\n \"verificationstatus\": \"authenticatedvia_pin\"\n },\n \"escalation_reason\": \"Repeated dialect mis-parse on claims-intake terminology, sentiment below threshold\",\n \"conversation_summary\": \"Caller (Owner, Masarat Insurance) reported two policyholder calls mishandled due to Gulf-dialect claims terminology. Requested review and reassurance on renewal risk.\",\n \"sentimentscoreat_handoff\": -0.6,\n \"churnriskindexathandoff\": 82,\n \"assignedqueue\": \"enterpriseescalation_support\",\n \"suggested_actions\": [\n \"Pull both flagged call recordings before responding\",\n \"Check current fallback threshold configuration for this workspace\",\n \"Do not commit to a model-improvement timeline without checking with the model team\"\n ]\n}\n`",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 85
+  },
+  {
+    "text": "## Outbound Campaigns\nOutbound (proactive sales, collections, surveys) requires a consent/DNC (Do-Not-Call) list to be uploaded and enforced automatically; intella blocks outbound dialing to any number on a workspace's suppression list. Regional telecom regulations (e.g. UAE TDRA, KSA CITC) apply and are the customer's responsibility to configure correctly.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 86
+  },
+  {
+    "text": "## CRM & Integrations\n* Native integrations: Salesforce, HubSpot, Zoho CRM.\n* Generic webhook support for any other CRM or internal system.\n* Call summaries, transcripts, outcome tags, and escalation handoff payloads (see schema above) are pushed to the connected CRM automatically at call end or at the moment of escalation.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 87
+  },
+  {
+    "text": "## Known Limitations\n* Maximum 25 concurrent calls per agent on Growth/Scale; higher concurrency requires an Enterprise capacity add-on.\n* Persona/preamble changes take up to 5 minutes to propagate to live call handling.\n* Ziila cannot process payments directly; it can transfer to Billing or generate a secure payment link but does not take card details over voice.\n* Ziila does not perform custom mobile app integration, on-premise hardware/CTI box installation, or third-party carrier network routing — see INT-DOC-012 for the full list of out-of-scope requests and how to route them.",
+    "source": "INT-DOC-003_ziila_setup_configuration_guide.md",
+    "language": "english",
+    "chunk_type": "section",
+    "chunk_id": 88
+  }
+]

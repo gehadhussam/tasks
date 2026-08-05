@@ -1,0 +1,51 @@
+[
+  {
+    "text": "Plan Overview\nAll plans are billed monthly by default (annual billing available at a 15% discount). Minutes are pooled across Ziila\nvoice minutes and intellaVX transcription minutes on the same workspace. intellaCX is an add-on above Growth;\nintellaMX is billed separately on a per-minute usage basis regardless of plan.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 15
+  },
+  {
+    "text": "Currency & Tax\nPlans are quoted in USD by default; AED and SAR invoicing is available on request for GCC-based customers.\nVAT/tax is applied per the customer's registered billing country and shown as a separate line item on every invoice.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 16
+  },
+  {
+    "text": "Minute Pooling & Rollover\nPooled minutes reset at the start of each billing cycle. Unused minutes do not roll over to the following month on\nStarter, Growth, or Scale. Enterprise contracts may negotiate rollover terms as part of the Master Service",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 17
+  },
+  {
+    "text": "Plan Changes\n•\nUpgrades take effect immediately; the price difference for the remainder of the current cycle is charged pro-rata\non the next invoice.\n•\nDowngrades take effect at the start of the next billing cycle (no mid-cycle refund of the difference — see",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 18
+  },
+  {
+    "text": "INT-DOC-008).\n•\nOnly an Owner or Admin can change plans (see INT-DOC-009 for role permissions).\n\nPolicy Doc · INT-DOC-006 (Pricing and Subscription Plans)",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 19
+  },
+  {
+    "text": "Worked Example: Growth Plan Overage\nA Growth customer with an 8,000-minute pool uses 20,800 minutes of combined Ziila + intellaVX usage in a\ncalendar month. The first 8,000 minutes are covered by the $899 base fee; the remaining 12,800 minutes are billed\nat the Growth overage rate of $0.14/minute, adding $1,792.00 to that cycle's invoice — for a total charge of\n$2,691.00 before tax. This is the exact scenario referenced in Support Ticket #INT-1077.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 20
+  },
+  {
+    "text": "Trial & Demo Terms\nDemo environments provisioned after a sales call include a 14-day sandbox-only trial with no card required.\nConverting to a paid plan at the end of the trial requires adding a payment method and selecting a plan tier; no\nautomatic charge occurs at trial end.",
+    "source": "06_pricing_subscription_plans.pdf",
+    "language": "english",
+    "chunk_type": "topic",
+    "chunk_id": 21
+  }
+]

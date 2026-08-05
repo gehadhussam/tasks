@@ -1,0 +1,62 @@
+FAQ · INT-DOC-011
+
+Frequently Asked Questions
+Consolidated FAQ — Product, Technical, Billing, and Account
+General & Product
+What is intella?
+intella is an enterprise Arabic AI company offering four products: Ziila (voice agent), intellaVX (speech-to-text API),
+intellaCX (conversation analytics), and intellaMX (media translation/subtitling). See INT-DOC-001 for the full
+product overview.
+Which dialects are supported?
+25+ Arabic dialects including Egyptian (ar-EG), Saudi/Najdi (ar-SA), Emirati Gulf (ar-AE), Levantine (ar-LEV), and
+Modern Standard Arabic (ar-MSA), plus English with code-switching support. Full list via GET /v1/languages
+(INT-DOC-002).
+How do I get a demo or trial?
+Request a demo at intella.me/contact-us. Sandbox API keys (sk_test_) are issued immediately after signup and do
+not count against production quota, so developers can integrate and test before going live.
+Technical
+Why is my transcription accuracy lower than expected?
+The two most common causes are (1) heavy background noise without the noise_profile: 'callcenter'
+parameter enabled, and (2) a dialect not well represented in the audio's declared language code — try auto-detect
+or the closest regional code. See INT-DOC-002 Known Limitations.
+My streaming connection keeps dropping every ~30 minutes. Why?
+This is expected behavior, not a bug: intellaVX streaming sessions have a hard 30-minute session limit
+(INT-DOC-002). Implement auto-reconnect logic that resumes the session; see Ticket #INT-1042 for a worked
+example.
+What's the difference between sandbox and production keys?
+sk_test_ keys run against the same models but do not count toward billed usage or production rate limits; they are
+rate-limited more strictly and are not intended for live traffic. sk_live_ keys are billed and count against your plan's
+pooled minutes.
+How do I get a higher rate limit?
+Rate limits scale with plan tier (INT-DOC-002). Upgrading plan is the standard path; Enterprise customers can
+request dedicated capacity independent of shared rate limits.
+Billing
+When am I charged?
+
+FAQ · INT-DOC-011
+
+Subscription charges post on the 1st of each month; usage overage from the prior cycle is billed in arrears on the
+same invoice. See INT-DOC-007 (Refund Policy).
+Do unused minutes roll over?
+No, not on Starter, Growth, or Scale — pooled minutes reset each billing cycle. Enterprise contracts may negotiate
+rollover terms in their MSA. See INT-DOC-006 (Pricing and Subscription Plans).
+How do I update my payment method or get a copy of an invoice?
+Dashboard → Billing → Payment Methods (Owner, Admin, or Billing Manager role required). Invoice PDFs are
+available under Billing → Invoice History, or can be requested from support.
+What happens if a payment fails?
+A 5-day grace period applies with automatic retries, followed by service throttling at 15 days and suspension at 30
+days past due. See the late-payment table in INT-DOC-007 (Refund Policy).
+Can I get a refund?
+New customers can get a full refund within 14 days of initial signup. Refunds outside that window, or for usage
+already incurred, are generally not available — full detail and approval thresholds are in INT-DOC-008.
+Account
+How do I add a team member?
+Dashboard → Team → Invite (Owner or Admin only). Assign one of five roles: Owner, Admin, Billing Manager,
+Developer, or Viewer/Agent Seat — see INT-DOC-009 for what each role can do.
+How do I change my plan?
+Dashboard → Billing → Plan (Owner or Admin only). Upgrades are immediate and prorated; downgrades take
+effect at the next billing cycle.
+How do I transfer workspace ownership or close my account?
+Both are sensitive actions that require full identity verification of the current Owner before they can be processed —
+see the verification procedure in INT-DOC-009. These actions cannot be completed based on a request alone,
+even by email from an address that looks correct.

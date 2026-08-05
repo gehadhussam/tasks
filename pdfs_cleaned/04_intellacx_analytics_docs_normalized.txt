@@ -1,0 +1,68 @@
+intellaCX — Conversation Intelligence Documentation
+Analytics, sentiment, churn risk, and compliance monitoring across 100% of interactions
+Overview
+intellaCX analyzes 100% of recorded and transcribed customer interactions (versus the ~3% manual QA sampling
+typical at most call centers, often referred to internally as closing the '97% blind spot'). It ingests calls natively from
+Ziila, or via API/CCaaS integration for calls handled elsewhere.
+Data Sources
+•
+Native: any call handled by a Ziila agent is analyzed automatically at no extra ingestion step.
+•
+API ingestion: POST /v1/cx/ingest with an audio_url or existing intellaVX job_id.
+•
+CCaaS integrations: Genesys Cloud, Five9, and Avaya connectors available on Scale/Enterprise.
+Core Metrics
+Metric
+Range
+Description
+Sentiment Score
+-1.0 to 1.0
+Aggregate caller sentiment across the interaction
+Churn Risk Index
+0-100
+Composite score combining sentiment trend, escalation count, and repeat-contact frequency for the account in the last 30 days
+Compliance Flags
+list
+Auto-detected policy risks: missing required disclosure, agent profanity, unauthorized refund promises, PII shared without verification
+Talk/Listen Ratio
+%
+Share of talk time between agent (human or Ziila) and caller
+Compliance Flag: Unauthorized Refund/Promise
+intellaCX automatically flags any interaction where an agent (human or AI) commits to a refund, credit, or account
+change that exceeds what the transcript shows was verified or authorized — for example, promising a refund
+above the agent's approval threshold defined in INT-DOC-008 (Refund & Cancellation Policy), or disclosing
+account details before identity verification per INT-DOC-009. Flagged calls are routed to the compliance review
+queue and, on Scale/Enterprise, trigger a real-time Slack/email alert.
+Churn Risk Alerting
+When an account's Churn Risk Index exceeds 70, intellaCX automatically notifies the assigned CSM
+(Scale/Enterprise) or the general support escalation channel (Growth). Anything above 85 is treated as a same-day
+escalation requiring human outreach within 4 business hours.
+Data Retention
+Recordings and transcripts are retained for 180 days by default. Enterprise customers may configure retention up
+to 3 years, or request early deletion — see INT-DOC-010 (Data Security, Privacy & Residency Policy) for the
+deletion request process and SLA.
+Agent Scorecards
+
+For workspaces with human agents alongside Ziila, intellaCX generates a per-agent scorecard covering average
+sentiment achieved, first-call resolution rate, average handle time, and compliance flag frequency. Scorecards
+refresh nightly and are visible to Admin and Billing Manager roles; individual agents can see only their own
+scorecard.
+API Access
+Method
+Endpoint
+Description
+POST
+/v1/cx/ingest
+Submit an external recording or intellaVX job_id for analysis
+GET
+/v1/cx/interactions/{id}
+Retrieve full metric breakdown for one interaction
+GET
+/v1/cx/accounts/{account_id}/churn-risk
+Retrieve current Churn Risk Index for an account
+Example: Churn Risk Index Calculation Inputs
+The Churn Risk Index is a weighted composite and is not user-configurable: sentiment trend over the last 30 days
+(40% weight), number of escalations to a human agent (30% weight), repeat-contact frequency for the same
+unresolved issue (20% weight), and any open compliance flags (10% weight). A single very negative call will rarely
+push the index above 70 on its own — sustained negative sentiment or repeated escalations are what typically
+drive an account into the alerting range, as in Support Ticket #INT-1129.
